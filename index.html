@@ -6,194 +6,335 @@
     <title>Comparador de Armas Gogma-Artianas</title>
     <style>
         :root {
-            --bg-color: #f4f4f9;
-            --text-color: #333;
-            --title-color: #2c3e50;
-            --table-bg: #fff;
-            --cell-border: #ccc;
-            --cell-active-bg: #ecf0f1;
-            --instructions-color: #666;
-            --btn-bg: #3498db;
-            --btn-hover: #2980b9;
+            --bg-color: #f0f2f5;
+            --text-color: #1e293b;
+            --title-color: #0f172a;
+            --table-bg: #ffffff;
+            --cell-border: #cbd5e1;
+            --cell-active-bg: #e0f2fe;
+            --instructions-color: #475569;
+            --btn-bg: #2563eb;
+            --btn-hover: #1d4ed8;
             --row-even: #ffffff;
-            --row-odd: #f9f9f9;
+            --row-odd: #f8fafc;
             --header-bg: #e2e8f0;
             --tab-bg: #e2e8f0;
-            --tab-active: #3498db;
-            --tab-text: #333;
+            --tab-active: #2563eb;
+            --tab-text: #334155;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --input-bg: #f1f5f9;
         }
 
         [data-theme="dark"] {
-            --bg-color: #1a1a1a;
-            --text-color: #f4f4f9;
-            --title-color: #f1c40f;
-            --table-bg: #222222;
-            --cell-border: #333333;
-            --cell-active-bg: #383838;
-            --instructions-color: #aaa;
-            --btn-bg: #2980b9;
-            --btn-hover: #3498db;
-            --row-even: #252525;
-            --row-odd: #2c2c2c;
-            --header-bg: #1e1e1e;
-            --tab-bg: #2c2c2c;
-            --tab-active: #2980b9;
-            --tab-text: #f4f4f9;
+            --bg-color: #121417;
+            --text-color: #e2e8f0;
+            --title-color: #fbbf24;
+            --table-bg: #1e2025;
+            --cell-border: #2e323b;
+            --cell-active-bg: #283344;
+            --instructions-color: #94a3b8;
+            --btn-bg: #2563eb;
+            --btn-hover: #3b82f6;
+            --row-even: #1b1d22;
+            --row-odd: #21242a;
+            --header-bg: #16181c;
+            --tab-bg: #23272f;
+            --tab-active: #2563eb;
+            --tab-text: #cbd5e1;
+            --shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+            --input-bg: #16181c;
+        }
+
+        * {
+            box-sizing: border-box;
         }
 
         body {
-            font-family: Arial, sans-serif;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             background-color: var(--bg-color);
             margin: 0;
             padding: 20px;
             color: var(--text-color);
-            transition: background 0.3s, color 0.3s;
+            transition: background-color 0.25s ease, color 0.25s ease;
         }
+
+        header.top-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            max-width: 1400px;
+            margin: 0 auto 16px auto;
+        }
+
         h1 {
-            text-align: center;
             color: var(--title-color);
-            margin-bottom: 10px;
+            margin: 0;
+            font-size: 1.75rem;
+            letter-spacing: -0.5px;
+            font-weight: 700;
         }
+
+        .storage-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .save-badge {
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 20px;
+            background: var(--table-bg);
+            border: 1px solid var(--cell-border);
+            color: #10b981;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .save-badge.saving {
+            color: #f59e0b;
+        }
+
         .sheets-bar {
             display: flex;
             align-items: center;
-            gap: 5px;
-            margin-bottom: 15px;
-            overflow-x: auto;
-            padding-bottom: 5px;
-            border-bottom: 2px solid var(--cell-border);
+            gap: 6px;
+            margin-bottom: 14px;
+            padding: 6px;
+            background-color: var(--header-bg);
+            border-radius: 10px;
+            border: 1px solid var(--cell-border);
             flex-wrap: wrap;
         }
+
         .sheet-tab {
-            padding: 8px 15px;
+            padding: 8px 14px;
             background-color: var(--tab-bg);
             color: var(--tab-text);
-            border: none;
-            border-radius: 5px 5px 0 0;
+            border: 1px solid transparent;
+            border-radius: 7px;
             cursor: pointer;
-            font-weight: bold;
-            transition: background 0.2s;
+            font-weight: 600;
+            font-size: 0.86rem;
+            transition: all 0.2s ease;
             white-space: nowrap;
             user-select: none;
             display: inline-flex;
             align-items: center;
         }
+
+        .sheet-tab:hover {
+            filter: brightness(1.1);
+            transform: translateY(-1px);
+        }
+
         .sheet-tab.active {
             background-color: var(--tab-active);
-            color: white;
+            color: #ffffff;
+            box-shadow: 0 2px 6px rgba(37, 99, 235, 0.4);
         }
+
         .sheet-tab.dragging {
             opacity: 0.4;
         }
+
         .main-tab {
-            background-color: #d4ac0d !important;
+            background-color: #b45309 !important;
             color: #fff !important;
         }
+
         .main-tab.active {
-            background-color: #f1c40f !important;
-            color: #1a1a1a !important;
+            background-color: #f59e0b !important;
+            color: #111827 !important;
+            box-shadow: 0 2px 8px rgba(245, 158, 11, 0.4);
         }
+
         .add-sheet-btn {
-            background-color: #27ae60 !important;
-            padding: 8px 12px;
-            border-radius: 5px !important;
-            color: white;
+            background-color: #10b981 !important;
+            color: white !important;
         }
-        .add-sheet-btn:hover {
-            background-color: #219653 !important;
-        }
+
         .delete-sheet-btn {
-            background-color: #e74c3c !important;
-            padding: 8px 12px;
-            border-radius: 5px !important;
+            background-color: #ef4444 !important;
             margin-left: auto;
-            color: white;
+            color: white !important;
         }
-        .delete-sheet-btn:hover {
-            background-color: #c0392b !important;
+
+        .instructions {
+            text-align: center;
+            margin-bottom: 14px;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            color: var(--instructions-color);
+            background: var(--table-bg);
+            padding: 10px 16px;
+            border-radius: 8px;
+            border: 1px solid var(--cell-border);
+            max-width: 1050px;
+            margin-left: auto;
+            margin-right: auto;
         }
-        .controls {
+
+        kbd {
+            background: var(--header-bg);
+            border: 1px solid var(--cell-border);
+            border-radius: 4px;
+            padding: 1px 6px;
+            font-family: monospace;
+            font-size: 0.85em;
+            font-weight: bold;
+        }
+
+        .controls, .filter-bar {
             display: flex;
             justify-content: center;
-            gap: 15px;
-            margin-bottom: 20px;
+            gap: 10px;
+            margin-bottom: 16px;
             flex-wrap: wrap;
             align-items: center;
         }
-        button {
-            padding: 10px 15px;
+
+        button.action-btn {
+            padding: 8px 14px;
             background-color: var(--btn-bg);
             color: white;
             border: none;
-            border-radius: 5px;
+            border-radius: 7px;
             cursor: pointer;
-            font-weight: bold;
-            transition: background 0.2s;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
         }
-        button:hover {
+
+        button.action-btn:hover {
             background-color: var(--btn-hover);
+            transform: translateY(-1px);
         }
+
+        button.secondary-btn {
+            background-color: var(--table-bg);
+            color: var(--text-color);
+            border: 1px solid var(--cell-border);
+        }
+
+        button.secondary-btn:hover {
+            background-color: var(--cell-active-bg);
+        }
+
+        .filter-bar select, .filter-bar input {
+            padding: 8px 12px;
+            border-radius: 7px;
+            border: 1px solid var(--cell-border);
+            background-color: var(--table-bg);
+            color: var(--text-color);
+            font-size: 0.86rem;
+            min-width: 180px;
+        }
+
         .table-container {
-            overflow-x: auto;
-            display: flex;
-            justify-content: center;
-        }
-        table {
-            border-collapse: collapse;
+            overflow: auto;
+            max-height: 74vh;
+            max-width: 100%;
+            margin: 0 auto;
+            border-radius: 10px;
+            border: 1px solid var(--cell-border);
+            box-shadow: var(--shadow);
             background: var(--table-bg);
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
         }
+
+        table {
+            border-collapse: separate;
+            border-spacing: 0;
+            width: max-content;
+            margin: 0 auto;
+        }
+
         th {
             background-color: var(--header-bg);
-            border: 1px solid var(--cell-border);
-            padding: 10px;
-            font-weight: bold;
+            border-bottom: 2px solid var(--cell-border);
+            border-right: 1px solid var(--cell-border);
+            padding: 12px 10px;
+            font-weight: 700;
+            font-size: 0.95rem;
             color: var(--text-color);
-            min-width: 150px;
+            min-width: 210px;
             cursor: pointer;
             user-select: none;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            transition: background-color 0.2s;
         }
+
         th:hover {
             background-color: var(--cell-active-bg);
         }
+
+        th[data-element="dragão"] { border-top: 4px solid #a855f7; }
+        th[data-element="fogo"]   { border-top: 4px solid #ef4444; }
+        th[data-element="raio"]   { border-top: 4px solid #eab308; }
+        th[data-element="água"]   { border-top: 4px solid #3b82f6; }
+        th[data-element="gelo"]   { border-top: 4px solid #06b6d4; }
+
         .corner-th {
             cursor: default;
+            min-width: 65px;
+            left: 0;
+            z-index: 20;
         }
+
         .corner-th:hover {
             background-color: var(--header-bg);
         }
+
         .row-header {
             background-color: var(--header-bg);
-            border: 1px solid var(--cell-border);
+            border-right: 2px solid var(--cell-border);
+            border-bottom: 1px solid var(--cell-border);
             text-align: center;
-            font-weight: bold;
+            font-weight: 700;
             color: var(--text-color);
-            width: 70px;
-            height: 160px;
+            min-width: 65px;
+            width: 65px;
+            height: 205px;
             cursor: pointer;
             user-select: none;
+            position: sticky;
+            left: 0;
+            z-index: 5;
             transition: background-color 0.2s, color 0.2s;
         }
+
         .row-header:hover {
-            background-color: #27ae60;
+            background-color: #10b981;
             color: white;
         }
+
         tr.row-done td.data-cell {
-            opacity: 0.45;
-            background-color: rgba(39, 174, 96, 0.15) !important;
+            opacity: 0.4;
+            filter: grayscale(60%);
         }
+
         tr.row-done th.row-header {
-            background-color: #27ae60 !important;
+            background-color: #10b981 !important;
             color: white !important;
         }
+
         .row-done-label {
             display: block;
-            font-size: 11px;
-            color: #27ae60;
-            font-weight: bold;
-            margin-top: 2px;
+            font-size: 10px;
+            color: #10b981;
+            font-weight: 800;
+            margin-top: 4px;
             letter-spacing: 0.5px;
         }
+
         tr.row-done .row-done-label {
             color: #ffffff;
         }
@@ -201,117 +342,356 @@
         tr:nth-child(even) td.data-cell {
             background-color: var(--row-even);
         }
+
         tr:nth-child(odd) td.data-cell {
             background-color: var(--row-odd);
         }
+
         td.data-cell {
-            width: 160px;
-            height: 160px;
-            border: 2px dashed var(--cell-border);
+            width: 210px;
+            height: 205px;
+            border-right: 1px solid var(--cell-border);
+            border-bottom: 1px solid var(--cell-border);
             text-align: center;
             vertical-align: middle;
             position: relative;
             cursor: pointer;
-            transition: border-color 0.2s, background-color 0.2s, opacity 0.2s;
-            padding: 5px;
+            transition: all 0.15s ease;
+            padding: 8px;
         }
+
+        td.data-cell.drag-over {
+            outline: 2px dashed #10b981 !important;
+            outline-offset: -4px;
+            background-color: rgba(16, 185, 129, 0.12) !important;
+        }
+
+        .empty-hint {
+            font-size: 0.74rem;
+            color: var(--instructions-color);
+            opacity: 0.45;
+            pointer-events: none;
+            line-height: 1.4;
+        }
+
         td.data-cell.active {
-            border-color: #3498db !important;
+            outline: 2px solid #3b82f6;
+            outline-offset: -2px;
             background-color: var(--cell-active-bg) !important;
         }
+
         td.data-cell img {
             max-width: 100%;
-            max-height: 110px;
+            max-height: 122px;
+            border-radius: 6px;
             object-fit: contain;
+            transition: transform 0.2s ease;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+            display: block;
+            margin: 0 auto;
         }
+
+        td.data-cell:has(img):hover img {
+            transform: scale(1.03);
+        }
+
+        .cell-note-input {
+            width: 100%;
+            margin-top: 6px;
+            padding: 4px 6px;
+            font-size: 11px;
+            border-radius: 5px;
+            border: 1px solid var(--cell-border);
+            background-color: var(--input-bg);
+            color: var(--text-color);
+            text-align: center;
+            outline: none;
+            transition: border-color 0.15s;
+        }
+
+        .cell-note-input:focus {
+            border-color: #3b82f6;
+        }
+
         .cell-info {
-            font-size: 13px;
-            font-weight: bold;
+            font-size: 11px;
+            font-weight: 700;
             color: var(--title-color);
             margin-top: 5px;
             background: var(--header-bg);
-            padding: 3px 6px;
-            border-radius: 4px;
+            padding: 2px 7px;
+            border-radius: 5px;
             display: inline-block;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            border: 1px solid var(--cell-border);
             max-width: 100%;
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
         }
-        [data-theme="dark"] .cell-info {
-            color: #f1c40f;
+
+        .cell-note-badge {
+            font-size: 10px;
+            color: var(--instructions-color);
+            margin-top: 3px;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
+
         .cell-btn {
             position: absolute;
-            background: rgba(255, 255, 255, 0.8);
-            border: none;
-            border-radius: 50%;
-            width: 28px;
-            height: 28px;
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid var(--cell-border);
+            border-radius: 6px;
+            width: 26px;
+            height: 26px;
             cursor: pointer;
-            font-size: 14px;
+            font-size: 12px;
             display: none;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
-            z-index: 2;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+            z-index: 3;
+            transition: transform 0.15s ease;
         }
+
+        .cell-btn:hover {
+            transform: scale(1.12);
+        }
+
         [data-theme="dark"] .cell-btn {
-            background: rgba(50, 50, 50, 0.9);
+            background: rgba(30, 32, 37, 0.92);
             color: #fff;
         }
-        .favorite-btn {
-            top: 5px;
-            right: 5px;
-        }
-        .delete-btn {
-            top: 5px;
-            left: 5px;
-            color: #e74c3c;
-            font-weight: bold;
-        }
-        td.data-cell:hover .favorite-btn, td.data-cell.favorited .favorite-btn {
-            display: flex;
-        }
-        td.data-cell:has(img):hover .delete-btn {
-            display: flex;
-        }
-        td.data-cell.favorited {
-            border: 3px solid #f1c40f;
-        }
+
+        .favorite-btn { top: 6px; right: 6px; }
+        .delete-btn   { top: 6px; left: 6px; color: #ef4444 !important; font-weight: bold; }
+        .zoom-btn     { top: 36px; right: 6px; }
+
+        td.data-cell:hover .favorite-btn,
         td.data-cell.favorited .favorite-btn {
-            color: #f1c40f;
+            display: flex;
         }
-        .instructions {
+
+        td.data-cell:has(img):hover .delete-btn,
+        td.data-cell:has(img):hover .zoom-btn {
+            display: flex;
+        }
+
+        td.data-cell.favorited {
+            outline: 2px solid #f59e0b;
+            outline-offset: -2px;
+            background-color: rgba(245, 158, 11, 0.08) !important;
+        }
+
+        td.data-cell.favorited .favorite-btn {
+            color: #f59e0b;
+        }
+
+        /* Modal de Zoom (Lightbox) com Navegação 2D e Scroll Zoom */
+        .zoom-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.88);
+            backdrop-filter: blur(6px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 20px;
+            cursor: zoom-out;
+            animation: fadeIn 0.18s ease;
+            overflow: hidden;
+        }
+
+        .zoom-modal.open {
+            display: flex;
+        }
+
+        .zoom-stage {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 82vh;
+            pointer-events: none;
+        }
+
+        .zoom-modal img {
+            max-width: 84vw;
+            max-height: 78vh;
+            border-radius: 10px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.75);
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            transition: transform 0.12s ease-out;
+            transform-origin: center center;
+            cursor: grab;
+            user-select: none;
+            pointer-events: auto;
+        }
+
+        .zoom-modal img.zoomed {
+            cursor: grabbing;
+        }
+
+        .zoom-nav {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(30, 41, 59, 0.88);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            z-index: 1010;
+        }
+
+        .zoom-nav:hover:not(:disabled) {
+            background: #2563eb;
+            transform: translateY(-50%) scale(1.08);
+        }
+
+        .zoom-nav:disabled {
+            opacity: 0.25;
+            cursor: not-allowed;
+        }
+
+        .zoom-prev { left: 20px; }
+        .zoom-next { right: 20px; }
+
+        .zoom-top-bar {
+            position: fixed;
+            top: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 1010;
+        }
+
+        .zoom-element-btn {
+            background: rgba(30, 41, 59, 0.92);
+            color: #fbbf24;
+            border: 1px solid rgba(251, 191, 36, 0.45);
+            border-radius: 20px;
+            padding: 7px 16px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+
+        .zoom-element-btn:hover:not(:disabled) {
+            background: #2563eb;
+            color: #fff;
+            border-color: #3b82f6;
+        }
+
+        .zoom-element-btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+
+        .zoom-level-pill {
+            background: rgba(15, 23, 42, 0.9);
+            color: #e2e8f0;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 7px 14px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .zoom-caption {
+            position: fixed;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #f8fafc;
+            font-size: 0.9rem;
+            font-weight: 600;
+            background: rgba(30, 41, 59, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 8px 18px;
+            border-radius: 20px;
             text-align: center;
-            margin-bottom: 15px;
-            font-size: 14px;
-            color: var(--instructions-color);
+            max-width: 92vw;
+            z-index: 1010;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
     </style>
 </head>
 <body>
 
-    <h1>Comparador de Armas Gogma-Artianas</h1>
+    <header class="top-header">
+        <h1>Comparador de Armas Gogma-Artianas</h1>
+        <div class="storage-bar">
+            <span class="save-badge" id="saveStatus">💾 Salvo automaticamente</span>
+            <button class="action-btn secondary-btn" onclick="exportBackup()" title="Baixar arquivo de backup">⬇️ Exportar Backup</button>
+            <button class="action-btn secondary-btn" onclick="document.getElementById('importFile').click()" title="Restaurar arquivo de backup">⬆️ Importar Backup</button>
+            <input type="file" id="importFile" accept=".json" style="display:none" onchange="importBackup(event)">
+            <button class="action-btn secondary-btn" onclick="toggleTheme()" id="themeBtn">☀️ Modo Claro</button>
+        </div>
+    </header>
 
     <div class="sheets-bar" id="sheetsBar"></div>
-    
+
     <div class="instructions">
-        Arraste as abas no topo para reorganizá-las. Clique em uma célula e pressione <strong>Ctrl + V</strong> para colar a imagem.<br>
-        <em>Dica: Na aba Principal, clique no número da linha para marcá-la como <strong>FEITO</strong>. Dê duplo clique nas abas/colunas para renomear.</em>
+        Clique na célula e aperte <kbd>Ctrl</kbd>+<kbd>V</kbd> ou <strong>arraste uma imagem</strong> • <strong>Duplo clique</strong> (ou 🔍) amplia • No zoom: use o <strong>scroll</strong> para ampliar (1x–5x), <strong>arraste</strong> para mover, <kbd>⬅️</kbd><kbd>➡️</kbd> muda o print e <kbd>⬆️</kbd><kbd>⬇️</kbd> troca o elemento.
     </div>
 
     <div class="controls" id="controlsBar">
-        <button onclick="addLine()">Adicionar Linha</button>
-        <button onclick="removeLine()">Remover Linha</button>
-        <button onclick="addColumn()">Adicionar Coluna</button>
-        <button onclick="removeColumn()">Remover Coluna</button>
-        <button onclick="toggleTheme()" id="themeBtn">☀️ Modo Claro</button>
+        <button class="action-btn" onclick="addLine()">+ Linha</button>
+        <button class="action-btn" onclick="removeLine()">- Linha</button>
+        <button class="action-btn" onclick="addColumn()">+ Coluna</button>
+        <button class="action-btn" onclick="removeColumn()">- Coluna</button>
+    </div>
+
+    <div class="filter-bar" id="mainFilterBar" style="display:none;">
+        <select id="filterWeapon" onchange="renderMainBoard()">
+            <option value="">Todas as Armas</option>
+        </select>
+        <select id="filterElement" onchange="renderMainBoard()">
+            <option value="">Todos os Elementos</option>
+        </select>
+        <input type="text" id="filterNote" placeholder="Filtrar por anotação..." oninput="renderMainBoard()">
+        <button class="action-btn secondary-btn" onclick="clearMainFilters()">Limpar Filtros</button>
     </div>
 
     <div class="table-container">
         <table id="comparisonTable"></table>
+    </div>
+
+    <div class="zoom-modal" id="zoomModal" onclick="closeZoom(event)">
+        <div class="zoom-top-bar" onclick="event.stopPropagation()">
+            <button class="zoom-element-btn" id="zoomUpBtn" onclick="navigateZoomElement(-1)" title="Trocar elemento nesta linha (Seta para Cima)">⬆️ Próximo Elemento</button>
+            <button class="zoom-level-pill" id="zoomLevelPill" onclick="resetZoomState()" title="Clique para resetar zoom">100%</button>
+        </div>
+        <button class="zoom-nav zoom-prev" id="zoomPrevBtn" onclick="event.stopPropagation(); navigateZoomWithinColumn(-1)" title="Print anterior no elemento (Seta Esquerda)">❮</button>
+        <div class="zoom-stage">
+            <img id="zoomedImg" src="" alt="Imagem Ampliada" onclick="event.stopPropagation()">
+        </div>
+        <button class="zoom-nav zoom-next" id="zoomNextBtn" onclick="event.stopPropagation(); navigateZoomWithinColumn(1)" title="Próximo print no elemento (Seta Direita)">❯</button>
+        <div class="zoom-caption" id="zoomCaption"></div>
     </div>
 
     <script>
@@ -321,32 +701,375 @@
             "Glaive Inseto", "Lâmina Dínamo (Lâmina de Carga)", "Lança", "Lançarma", "Martelo", "Transmachado"
         ];
 
-        let sheets = [
-            {
-                name: "⭐ Principal",
-                isMain: true,
-                rows: 10,
-                cols: 4,
-                columnNames: [],
-                doneRows: {}
-            }
-        ];
-
-        weaponNames.forEach(name => {
-            sheets.push({
-                name: name,
-                isMain: false,
-                rows: 10,
-                cols: 5,
-                columnNames: ["Dragão", "Fogo", "Raio", "Água", "Gelo"],
-                data: {}
+        function getDefaultSheets() {
+            const list = [
+                {
+                    name: "⭐ Principal",
+                    isMain: true,
+                    rows: 10,
+                    cols: 4,
+                    columnNames: [],
+                    doneRows: {}
+                }
+            ];
+            weaponNames.forEach(name => {
+                list.push({
+                    name: name,
+                    isMain: false,
+                    rows: 10,
+                    cols: 5,
+                    columnNames: ["Dragão", "Fogo", "Raio", "Água", "Gelo"],
+                    data: {}
+                });
             });
-        });
+            return list;
+        }
 
+        let sheets = getDefaultSheets();
         let currentSheetIndex = 1;
         let selectedCell = null;
         let draggedSheetIndex = null;
+        let draggedCellInfo = null;
 
+        // Estado do Zoom
+        let zoomState = {
+            mode: null,
+            sheetIdx: 1,
+            row: 0,
+            col: 0,
+            mainItems: [],
+            mainIndex: 0
+        };
+
+        let zoomScale = 1;
+        let zoomPosX = 0;
+        let zoomPosY = 0;
+        let isPanning = false;
+        let startPanX = 0;
+        let startPanY = 0;
+
+        // --- PERSISTÊNCIA COM INDEXEDDB ---
+        const DB_NAME = "GogmaArtianComparatorDB";
+        const STORE_NAME = "appState";
+        let saveTimeout = null;
+
+        function openDatabase() {
+            return new Promise((resolve, reject) => {
+                const request = indexedDB.open(DB_NAME, 1);
+                request.onupgradeneeded = (e) => {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains(STORE_NAME)) {
+                        db.createObjectStore(STORE_NAME);
+                    }
+                };
+                request.onsuccess = () => resolve(request.result);
+                request.onerror = () => reject(request.error);
+            });
+        }
+
+        async function saveStateToDB() {
+            const statusEl = document.getElementById('saveStatus');
+            if (statusEl) {
+                statusEl.textContent = "⏳ Salvando...";
+                statusEl.classList.add('saving');
+            }
+            try {
+                const db = await openDatabase();
+                const tx = db.transaction(STORE_NAME, "readwrite");
+                const store = tx.objectStore(STORE_NAME);
+                store.put({ sheets, currentSheetIndex }, "savedData");
+                await new Promise((res, rej) => {
+                    tx.oncomplete = res;
+                    tx.onerror = rej;
+                });
+                if (statusEl) {
+                    statusEl.textContent = "💾 Salvo automaticamente";
+                    statusEl.classList.remove('saving');
+                }
+            } catch (err) {
+                console.error("Erro ao salvar no IndexedDB:", err);
+                if (statusEl) statusEl.textContent = "⚠️ Erro ao salvar";
+            }
+        }
+
+        function triggerAutoSave() {
+            clearTimeout(saveTimeout);
+            saveTimeout = setTimeout(saveStateToDB, 350);
+        }
+
+        async function loadStateFromDB() {
+            try {
+                const db = await openDatabase();
+                const tx = db.transaction(STORE_NAME, "readonly");
+                const store = tx.objectStore(STORE_NAME);
+                const req = store.get("savedData");
+                const result = await new Promise((res, rej) => {
+                    req.onsuccess = () => res(req.result);
+                    req.onerror = () => rej(req.error);
+                });
+                if (result && Array.isArray(result.sheets) && result.sheets.length > 0) {
+                    sheets = result.sheets;
+                    currentSheetIndex = result.currentSheetIndex || 1;
+                    if (currentSheetIndex >= sheets.length) currentSheetIndex = 1;
+                }
+            } catch (err) {
+                console.warn("Usando estado inicial:", err);
+            }
+        }
+
+        // --- EXPORTAR / IMPORTAR BACKUP ---
+        function exportBackup() {
+            const payload = {
+                version: 4,
+                exportedAt: new Date().toISOString(),
+                sheets
+            };
+            const blob = new Blob([JSON.stringify(payload)], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `backup_gogma_artianas_${new Date().toISOString().slice(0,10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function importBackup(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (parsed && Array.isArray(parsed.sheets) && parsed.sheets.length > 0) {
+                        sheets = parsed.sheets;
+                        currentSheetIndex = 1;
+                        renderSheetsBar();
+                        switchSheet(currentSheetIndex);
+                        triggerAutoSave();
+                        alert("Backup restaurado com sucesso!");
+                    } else {
+                        alert("Arquivo de backup inválido.");
+                    }
+                } catch {
+                    alert("Não foi possível ler o arquivo selecionado.");
+                }
+                event.target.value = "";
+            };
+            reader.readAsText(file);
+        }
+
+        // --- CONTROLE DE ZOOM COM SCROLL E ARRASTAR ---
+        function applyZoomTransform() {
+            const img = document.getElementById('zoomedImg');
+            const pill = document.getElementById('zoomLevelPill');
+            if (img) {
+                img.style.transform = `translate(${zoomPosX}px, ${zoomPosY}px) scale(${zoomScale})`;
+                img.classList.toggle('zoomed', zoomScale > 1);
+            }
+            if (pill) {
+                pill.textContent = `${Math.round(zoomScale * 100)}%`;
+            }
+        }
+
+        function resetZoomState() {
+            zoomScale = 1;
+            zoomPosX = 0;
+            zoomPosY = 0;
+            isPanning = false;
+            applyZoomTransform();
+        }
+
+        const zoomModalEl = document.getElementById('zoomModal');
+        const zoomedImgEl = document.getElementById('zoomedImg');
+
+        zoomModalEl.addEventListener('wheel', (e) => {
+            if (!zoomModalEl.classList.contains('open')) return;
+            e.preventDefault();
+
+            const zoomStep = 0.25;
+            if (e.deltaY < 0) {
+                zoomScale = Math.min(5, zoomScale + zoomStep);
+            } else {
+                zoomScale = Math.max(1, zoomScale - zoomStep);
+                if (zoomScale === 1) {
+                    zoomPosX = 0;
+                    zoomPosY = 0;
+                }
+            }
+            applyZoomTransform();
+        }, { passive: false });
+
+        zoomedImgEl.addEventListener('mousedown', (e) => {
+            if (zoomScale <= 1) return;
+            e.preventDefault();
+            isPanning = true;
+            startPanX = e.clientX - zoomPosX;
+            startPanY = e.clientY - zoomPosY;
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            if (!isPanning) return;
+            zoomPosX = e.clientX - startPanX;
+            zoomPosY = e.clientY - startPanY;
+            applyZoomTransform();
+        });
+
+        window.addEventListener('mouseup', () => {
+            isPanning = false;
+        });
+
+        zoomedImgEl.addEventListener('dblclick', (e) => {
+            e.stopPropagation();
+            resetZoomState();
+        });
+
+        // --- NAVEGAÇÃO 2D NO ZOOM ---
+        function getFilledRowsInColumn(sheet, colIdx) {
+            const rows = [];
+            for (let r = 0; r < sheet.rows; r++) {
+                const cell = sheet.data[`${r}_${colIdx}`];
+                if (cell && cell.img) rows.push(r);
+            }
+            return rows;
+        }
+
+        function getFilledColsInRow(sheet, rowIdx) {
+            const cols = [];
+            for (let c = 0; c < sheet.cols; c++) {
+                const cell = sheet.data[`${rowIdx}_${c}`];
+                if (cell && cell.img) cols.push(c);
+            }
+            return cols;
+        }
+
+        function openSheetZoom(sheetIdx, rowIdx, colIdx) {
+            zoomState.mode = 'sheet';
+            zoomState.sheetIdx = sheetIdx;
+            zoomState.row = rowIdx;
+            zoomState.col = colIdx;
+            renderZoomView();
+        }
+
+        function openMainZoom(items, startIndex) {
+            zoomState.mode = 'main';
+            zoomState.mainItems = items;
+            zoomState.mainIndex = startIndex;
+            renderZoomView();
+        }
+
+        function renderZoomView() {
+            const modal = document.getElementById('zoomModal');
+            const img = document.getElementById('zoomedImg');
+            const caption = document.getElementById('zoomCaption');
+            const prevBtn = document.getElementById('zoomPrevBtn');
+            const nextBtn = document.getElementById('zoomNextBtn');
+            const upBtn = document.getElementById('zoomUpBtn');
+
+            resetZoomState();
+
+            if (zoomState.mode === 'sheet') {
+                const sheet = sheets[zoomState.sheetIdx];
+                const cell = sheet.data[`${zoomState.row}_${zoomState.col}`];
+                if (!cell || !cell.img) return;
+
+                const colName = getColumnName(sheet, zoomState.col);
+                const filledRows = getFilledRowsInColumn(sheet, zoomState.col);
+                const posInCol = filledRows.indexOf(zoomState.row);
+
+                const filledCols = getFilledColsInRow(sheet, zoomState.row);
+                const posInRow = filledCols.indexOf(zoomState.col);
+
+                img.src = cell.img;
+                const notePart = cell.note ? ` • 📝 ${cell.note}` : '';
+                caption.textContent = `${sheet.name} ➔ ${colName} (Print ${zoomState.row + 1})${notePart} — [${posInCol + 1}/${filledRows.length} neste elemento] • Scroll: Zoom`;
+
+                prevBtn.disabled = filledRows.length <= 1;
+                nextBtn.disabled = filledRows.length <= 1;
+
+                if (filledCols.length > 1) {
+                    const nextColIdx = filledCols[(posInRow + 1) % filledCols.length];
+                    const nextColName = getColumnName(sheet, nextColIdx);
+                    upBtn.style.display = 'inline-flex';
+                    upBtn.disabled = false;
+                    upBtn.innerHTML = `⬆️ Trocar Elemento (➔ ${nextColName} • Print ${zoomState.row + 1})`;
+                } else {
+                    upBtn.style.display = 'inline-flex';
+                    upBtn.disabled = true;
+                    upBtn.innerHTML = `⬆️ Sem outro elemento no Print ${zoomState.row + 1}`;
+                }
+            } else if (zoomState.mode === 'main') {
+                const item = zoomState.mainItems[zoomState.mainIndex];
+                if (!item) return;
+                img.src = item.src;
+                const notePart = item.note ? ` • 📝 ${item.note}` : '';
+                caption.textContent = `${item.label} (Linha ${item.row + 1})${notePart} — [${zoomState.mainIndex + 1}/${zoomState.mainItems.length}] • Scroll: Zoom`;
+
+                prevBtn.disabled = zoomState.mainItems.length <= 1;
+                nextBtn.disabled = zoomState.mainItems.length <= 1;
+                upBtn.style.display = 'none';
+            }
+
+            modal.classList.add('open');
+        }
+
+        function navigateZoomWithinColumn(step) {
+            if (zoomState.mode === 'sheet') {
+                const sheet = sheets[zoomState.sheetIdx];
+                const filledRows = getFilledRowsInColumn(sheet, zoomState.col);
+                if (filledRows.length <= 1) return;
+
+                const currentPos = filledRows.indexOf(zoomState.row);
+                const nextPos = (currentPos + step + filledRows.length) % filledRows.length;
+                zoomState.row = filledRows[nextPos];
+                renderZoomView();
+            } else if (zoomState.mode === 'main') {
+                const total = zoomState.mainItems.length;
+                if (total <= 1) return;
+                zoomState.mainIndex = (zoomState.mainIndex + step + total) % total;
+                renderZoomView();
+            }
+        }
+
+        function navigateZoomElement(step = 1) {
+            if (zoomState.mode !== 'sheet') return;
+            const sheet = sheets[zoomState.sheetIdx];
+            const filledCols = getFilledColsInRow(sheet, zoomState.row);
+            if (filledCols.length <= 1) return;
+
+            const currentPos = filledCols.indexOf(zoomState.col);
+            const nextPos = (currentPos + step + filledCols.length) % filledCols.length;
+            zoomState.col = filledCols[nextPos];
+            renderZoomView();
+        }
+
+        function closeZoom(e) {
+            if (!e || e.target.id === 'zoomModal') {
+                document.getElementById('zoomModal').classList.remove('open');
+                resetZoomState();
+            }
+        }
+
+        window.addEventListener('keydown', (e) => {
+            const modal = document.getElementById('zoomModal');
+            if (!modal.classList.contains('open')) return;
+            if (e.key === 'Escape') {
+                closeZoom();
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                navigateZoomWithinColumn(-1);
+            } else if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                navigateZoomWithinColumn(1);
+            } else if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                navigateZoomElement(1);
+            } else if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                navigateZoomElement(-1);
+            }
+        });
+
+        // --- ABAS E COLUNAS ---
         function getColumnName(sheet, index) {
             if (sheet.columnNames[index] !== undefined && sheet.columnNames[index] !== '') {
                 return sheet.columnNames[index];
@@ -383,9 +1106,7 @@
                     draggedSheetIndex = null;
                 };
 
-                btn.ondragover = (e) => {
-                    e.preventDefault();
-                };
+                btn.ondragover = (e) => e.preventDefault();
 
                 btn.ondrop = (e) => {
                     e.preventDefault();
@@ -404,12 +1125,11 @@
                     }
 
                     renderSheetsBar();
+                    triggerAutoSave();
                 };
 
                 btn.onclick = () => {
-                    if (currentSheetIndex !== idx) {
-                        switchSheet(idx);
-                    }
+                    if (currentSheetIndex !== idx) switchSheet(idx);
                 };
 
                 if (!sheet.isMain) {
@@ -417,14 +1137,17 @@
                         const input = document.createElement('input');
                         input.type = 'text';
                         input.value = sheet.name;
-                        input.style.width = '110px';
-                        input.style.padding = '2px';
+                        input.style.width = '120px';
+                        input.style.padding = '2px 4px';
+                        input.style.borderRadius = '4px';
+                        input.style.border = 'none';
                         input.style.textAlign = 'center';
                         
                         input.onblur = () => {
                             const trimmed = input.value.trim();
                             sheet.name = trimmed !== '' ? trimmed : `Arma ${idx}`;
                             renderSheetsBar();
+                            triggerAutoSave();
                         };
                         input.onkeydown = (e) => {
                             if (e.key === 'Enter') input.blur();
@@ -449,7 +1172,7 @@
             if (sheets.length > 2) {
                 const delBtn = document.createElement('button');
                 delBtn.className = 'sheet-tab delete-sheet-btn';
-                delBtn.innerHTML = '🗑️ Excluir Planilha';
+                delBtn.innerHTML = '🗑️ Excluir';
                 delBtn.onclick = deleteCurrentSheet;
                 bar.appendChild(delBtn);
             }
@@ -459,14 +1182,14 @@
             currentSheetIndex = index;
             selectedCell = null;
             renderSheetsBar();
-            loadCurrentSheet();
             
-            const controlsBar = document.getElementById('controlsBar');
-            if (sheets[index].isMain) {
-                controlsBar.style.display = 'none';
-            } else {
-                controlsBar.style.display = 'flex';
-            }
+            const isMain = sheets[index].isMain;
+            document.getElementById('controlsBar').style.display = isMain ? 'none' : 'flex';
+            document.getElementById('mainFilterBar').style.display = isMain ? 'flex' : 'none';
+
+            if (isMain) populateMainFilters();
+            loadCurrentSheet();
+            triggerAutoSave();
         }
 
         function addSheet() {
@@ -478,21 +1201,14 @@
                 columnNames: ["Dragão", "Fogo", "Raio", "Água", "Gelo"],
                 data: {}
             });
-            currentSheetIndex = sheets.length - 1;
-            selectedCell = null;
-            renderSheetsBar();
-            loadCurrentSheet();
-            document.getElementById('controlsBar').style.display = 'flex';
+            switchSheet(sheets.length - 1);
         }
 
         function deleteCurrentSheet() {
             if (currentSheetIndex === 0) return;
             if (sheets.length > 2) {
                 sheets.splice(currentSheetIndex, 1);
-                currentSheetIndex = Math.max(1, currentSheetIndex - 1);
-                selectedCell = null;
-                renderSheetsBar();
-                loadCurrentSheet();
+                switchSheet(Math.max(1, currentSheetIndex - 1));
             }
         }
 
@@ -540,11 +1256,87 @@
             const cellKey = `${rowIdx}_${colIdx}`;
 
             if (cellData.favorited) td.classList.add('favorited');
+
             if (cellData.img) {
                 const img = document.createElement('img');
                 img.src = cellData.img;
+                img.draggable = true;
+
+                img.ondragstart = (e) => {
+                    draggedCellInfo = { row: rowIdx, col: colIdx };
+                    e.dataTransfer.setData('text/plain', cellKey);
+                };
+
                 td.appendChild(img);
+
+                const noteInput = document.createElement('input');
+                noteInput.type = 'text';
+                noteInput.className = 'cell-note-input';
+                noteInput.placeholder = 'Adicionar nota...';
+                noteInput.value = cellData.note || '';
+                noteInput.onclick = (e) => e.stopPropagation();
+                noteInput.ondblclick = (e) => e.stopPropagation();
+                noteInput.oninput = (e) => {
+                    if (!sheet.data[cellKey]) sheet.data[cellKey] = {};
+                    sheet.data[cellKey].note = e.target.value;
+                    triggerAutoSave();
+                };
+                td.appendChild(noteInput);
+            } else {
+                const hint = document.createElement('div');
+                hint.className = 'empty-hint';
+                hint.innerHTML = 'Ctrl + V<br>ou arraste';
+                td.appendChild(hint);
             }
+
+            // Arrastar e Soltar
+            td.ondragover = (e) => {
+                e.preventDefault();
+                td.classList.add('drag-over');
+            };
+
+            td.ondragleave = () => {
+                td.classList.remove('drag-over');
+            };
+
+            td.ondrop = (e) => {
+                e.preventDefault();
+                td.classList.remove('drag-over');
+
+                if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+                    const file = e.dataTransfer.files[0];
+                    if (file.type.startsWith('image/')) {
+                        const reader = new FileReader();
+                        reader.onload = (ev) => {
+                            if (!sheet.data[cellKey]) sheet.data[cellKey] = {};
+                            sheet.data[cellKey].img = ev.target.result;
+                            loadCurrentSheet();
+                            triggerAutoSave();
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                    draggedCellInfo = null;
+                    return;
+                }
+
+                if (draggedCellInfo) {
+                    const srcKey = `${draggedCellInfo.row}_${draggedCellInfo.col}`;
+                    if (srcKey !== cellKey) {
+                        const temp = sheet.data[srcKey] ? { ...sheet.data[srcKey] } : null;
+                        const dest = sheet.data[cellKey] ? { ...sheet.data[cellKey] } : null;
+
+                        if (temp) sheet.data[cellKey] = temp;
+                        else delete sheet.data[cellKey];
+
+                        if (dest) sheet.data[srcKey] = dest;
+                        else delete sheet.data[srcKey];
+
+                        loadCurrentSheet();
+                        triggerAutoSave();
+                    }
+                    draggedCellInfo = null;
+                }
+            };
 
             const deleteBtn = document.createElement('button');
             deleteBtn.className = 'cell-btn delete-btn';
@@ -552,14 +1344,9 @@
             deleteBtn.title = 'Remover imagem';
             deleteBtn.onclick = (e) => {
                 e.stopPropagation();
-                const img = td.querySelector('img');
-                if (img) img.remove();
-                td.classList.remove('favorited');
-                
-                if (sheet.data[cellKey]) {
-                    delete sheet.data[cellKey].img;
-                    sheet.data[cellKey].favorited = false;
-                }
+                delete sheet.data[cellKey];
+                loadCurrentSheet();
+                triggerAutoSave();
             };
             td.appendChild(deleteBtn);
 
@@ -569,14 +1356,27 @@
             favBtn.title = 'Favoritar';
             favBtn.onclick = (e) => {
                 e.stopPropagation();
+                if (!cellData.img) return;
                 td.classList.toggle('favorited');
                 const isFav = td.classList.contains('favorited');
 
                 if (!sheet.data[cellKey]) sheet.data[cellKey] = {};
                 sheet.data[cellKey].favorited = isFav;
-                if (!td.querySelector('img')) sheet.data[cellKey].favorited = false;
+                triggerAutoSave();
             };
             td.appendChild(favBtn);
+
+            const zoomBtn = document.createElement('button');
+            zoomBtn.className = 'cell-btn zoom-btn';
+            zoomBtn.innerHTML = '🔍';
+            zoomBtn.title = 'Ampliar imagem';
+            zoomBtn.onclick = (e) => {
+                e.stopPropagation();
+                if (cellData.img) {
+                    openSheetZoom(currentSheetIndex, rowIdx, colIdx);
+                }
+            };
+            td.appendChild(zoomBtn);
 
             td.onclick = () => {
                 document.querySelectorAll('td.data-cell').forEach(cell => cell.classList.remove('active'));
@@ -586,26 +1386,38 @@
                 selectedCell.dataset.col = colIdx;
             };
 
+            td.ondblclick = () => {
+                if (cellData.img) {
+                    openSheetZoom(currentSheetIndex, rowIdx, colIdx);
+                }
+            };
+
             return td;
         }
 
         function createHeaderCell(sheet, colIndex) {
             const th = document.createElement('th');
-            th.innerHTML = getColumnName(sheet, colIndex);
+            const colName = getColumnName(sheet, colIndex);
+            th.innerHTML = colName;
+            th.setAttribute('data-element', colName.toLowerCase());
             
             th.ondblclick = () => {
                 const currentName = th.innerHTML;
                 const input = document.createElement('input');
                 input.type = 'text';
                 input.value = currentName;
-                input.style.width = '80%';
-                input.style.padding = '2px';
+                input.style.width = '85%';
+                input.style.padding = '3px';
+                input.style.borderRadius = '4px';
                 input.style.textAlign = 'center';
                 
                 input.onblur = () => {
                     const trimmed = input.value.trim();
-                    sheet.columnNames[colIndex] = trimmed !== '' ? trimmed : getColumnName(sheet, colIndex);
-                    th.innerHTML = sheet.columnNames[colIndex];
+                    const finalName = trimmed !== '' ? trimmed : getColumnName(sheet, colIndex);
+                    sheet.columnNames[colIndex] = finalName;
+                    th.innerHTML = finalName;
+                    th.setAttribute('data-element', finalName.toLowerCase());
+                    triggerAutoSave();
                 };
                 input.onkeydown = (e) => {
                     if (e.key === 'Enter') input.blur();
@@ -619,13 +1431,63 @@
             return th;
         }
 
+        // --- ABA PRINCIPAL E FILTROS ---
+        function populateMainFilters() {
+            const weaponSel = document.getElementById('filterWeapon');
+            const elemSel = document.getElementById('filterElement');
+            const currentW = weaponSel.value;
+            const currentE = elemSel.value;
+
+            const weaponsSet = new Set();
+            const elementsSet = new Set();
+
+            for (let s = 1; s < sheets.length; s++) {
+                const sObj = sheets[s];
+                weaponsSet.add(sObj.name);
+                for (let c = 0; c < sObj.cols; c++) {
+                    elementsSet.add(getColumnName(sObj, c));
+                }
+            }
+
+            weaponSel.innerHTML = '<option value="">Todas as Armas</option>';
+            weaponsSet.forEach(w => {
+                const opt = document.createElement('option');
+                opt.value = w;
+                opt.textContent = w;
+                weaponSel.appendChild(opt);
+            });
+            weaponSel.value = currentW;
+
+            elemSel.innerHTML = '<option value="">Todos os Elementos</option>';
+            elementsSet.forEach(el => {
+                const opt = document.createElement('option');
+                opt.value = el;
+                opt.textContent = el;
+                elemSel.appendChild(opt);
+            });
+            elemSel.value = currentE;
+        }
+
+        function clearMainFilters() {
+            document.getElementById('filterWeapon').value = '';
+            document.getElementById('filterElement').value = '';
+            document.getElementById('filterNote').value = '';
+            renderMainBoard();
+        }
+
         function renderMainBoard() {
             const mainSheet = sheets[0];
+            const weaponFilter = document.getElementById('filterWeapon')?.value || '';
+            const elementFilter = document.getElementById('filterElement')?.value || '';
+            const noteFilter = (document.getElementById('filterNote')?.value || '').toLowerCase().trim();
+
             let favoritesMap = {}; 
+            let allVisibleFavs = [];
 
             for (let s = 1; s < sheets.length; s++) {
                 const sObj = sheets[s];
                 if (!sObj.data) continue;
+                if (weaponFilter && sObj.name !== weaponFilter) continue;
 
                 Object.keys(sObj.data).forEach(key => {
                     const cellInfo = sObj.data[key];
@@ -633,13 +1495,19 @@
                         const [rStr, cStr] = key.split('_');
                         const r = parseInt(rStr);
                         const c = parseInt(cStr);
+                        const colName = getColumnName(sObj, c);
+
+                        if (elementFilter && colName !== elementFilter) return;
+                        if (noteFilter && !(cellInfo.note || '').toLowerCase().includes(noteFilter)) return;
 
                         if (!favoritesMap[r]) favoritesMap[r] = [];
-                        const colName = getColumnName(sObj, c);
-                        favoritesMap[r].push({
+                        const itemObj = {
                             src: cellInfo.img,
-                            label: `${sObj.name} ➔ ${colName}`
-                        });
+                            label: `${sObj.name} ➔ ${colName}`,
+                            note: cellInfo.note || '',
+                            row: r
+                        };
+                        favoritesMap[r].push(itemObj);
                     }
                 });
             }
@@ -655,6 +1523,12 @@
                 }
             });
 
+            for (let i = 0; i <= maxRowIndex; i++) {
+                if (favoritesMap[i]) {
+                    favoritesMap[i].forEach(it => allVisibleFavs.push(it));
+                }
+            }
+
             mainSheet.rows = maxRowIndex + 1;
             mainSheet.cols = maxColCount;
 
@@ -664,9 +1538,7 @@
             for (let i = 0; i < mainSheet.rows; i++) {
                 const tr = document.createElement('tr');
                 const isDone = mainSheet.doneRows && mainSheet.doneRows[i];
-                if (isDone) {
-                    tr.classList.add('row-done');
-                }
+                if (isDone) tr.classList.add('row-done');
                 
                 const rowTh = document.createElement('th');
                 rowTh.className = 'row-header';
@@ -676,6 +1548,7 @@
                     if (!mainSheet.doneRows) mainSheet.doneRows = {};
                     mainSheet.doneRows[i] = !mainSheet.doneRows[i];
                     renderMainBoard();
+                    triggerAutoSave();
                 };
                 
                 tr.appendChild(rowTh);
@@ -684,18 +1557,39 @@
                 for (let j = 0; j < mainSheet.cols; j++) {
                     const td = document.createElement('td');
                     td.className = 'data-cell';
-                    td.style.cursor = 'default';
 
                     if (favsInRow[j]) {
+                        const favItem = favsInRow[j];
+                        const flatIdx = allVisibleFavs.indexOf(favItem);
+
                         const img = document.createElement('img');
-                        img.src = favsInRow[j].src;
+                        img.src = favItem.src;
                         td.appendChild(img);
 
                         const info = document.createElement('div');
                         info.className = 'cell-info';
-                        info.innerHTML = favsInRow[j].label;
+                        info.innerHTML = favItem.label;
                         td.appendChild(info);
 
+                        if (favItem.note) {
+                            const noteBadge = document.createElement('div');
+                            noteBadge.className = 'cell-note-badge';
+                            noteBadge.textContent = `📝 ${favItem.note}`;
+                            noteBadge.title = favItem.note;
+                            td.appendChild(noteBadge);
+                        }
+
+                        const zoomBtn = document.createElement('button');
+                        zoomBtn.className = 'cell-btn zoom-btn';
+                        zoomBtn.innerHTML = '🔍';
+                        zoomBtn.title = 'Ampliar imagem';
+                        zoomBtn.onclick = (e) => {
+                            e.stopPropagation();
+                            openMainZoom(allVisibleFavs, flatIdx);
+                        };
+                        td.appendChild(zoomBtn);
+
+                        td.ondblclick = () => openMainZoom(allVisibleFavs, flatIdx);
                         td.classList.add('favorited');
                     }
                     tr.appendChild(td);
@@ -709,6 +1603,7 @@
             if (sheet.isMain) return;
             sheet.rows++;
             loadCurrentSheet();
+            triggerAutoSave();
         }
 
         function removeLine() {
@@ -720,6 +1615,7 @@
                 }
                 sheet.rows--;
                 loadCurrentSheet();
+                triggerAutoSave();
             }
         }
 
@@ -728,6 +1624,7 @@
             if (sheet.isMain) return;
             sheet.cols++;
             loadCurrentSheet();
+            triggerAutoSave();
         }
 
         function removeColumn() {
@@ -739,9 +1636,9 @@
                     delete sheet.data[`${i}_${removedCol}`];
                 }
                 sheet.cols--;
-                // Correção: Remove exatamente o nome da coluna excluída pelo seu índice
                 sheet.columnNames.splice(removedCol, 1);
                 loadCurrentSheet();
+                triggerAutoSave();
             }
         }
 
@@ -780,13 +1677,8 @@
                         const cellKey = `${r}_${c}`;
                         if (!sheet.data[cellKey]) sheet.data[cellKey] = {};
                         sheet.data[cellKey].img = event.target.result;
-
-                        const existingImg = selectedCell.querySelector('img');
-                        if (existingImg) existingImg.remove();
-
-                        const img = document.createElement('img');
-                        img.src = event.target.result;
-                        selectedCell.appendChild(img);
+                        loadCurrentSheet();
+                        triggerAutoSave();
                     };
                     
                     reader.readAsDataURL(blob);
@@ -795,8 +1687,12 @@
             }
         });
 
-        renderSheetsBar();
-        switchSheet(1);
+        // Inicialização
+        (async function initApp() {
+            await loadStateFromDB();
+            renderSheetsBar();
+            switchSheet(currentSheetIndex);
+        })();
     </script>
 
 </body>
