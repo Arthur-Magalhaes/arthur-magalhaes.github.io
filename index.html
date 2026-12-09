@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Comparador de Armas Gogma-Artianas</title>
+    <script src="https://jsdelivr.net"></script>
     <style>
         :root {
             --bg-color: #f0f2f5;
@@ -44,7 +45,6 @@
             --shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
             --input-bg: #16181c;
         }
-
         * {
             box-sizing: border-box;
         }
@@ -60,25 +60,28 @@
 
         header.top-header {
             display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
+            flex-direction: column;
+            justify-content: center;
             align-items: center;
-            gap: 12px;
+            text-align: center;
+            gap: 14px;
             max-width: 1400px;
-            margin: 0 auto 16px auto;
+            margin: 0 auto 18px auto;
         }
 
         h1 {
             color: var(--title-color);
             margin: 0;
-            font-size: 1.75rem;
+            font-size: 2.25rem;
             letter-spacing: -0.5px;
-            font-weight: 700;
+            font-weight: 800;
+            text-align: center;
         }
 
         .storage-bar {
             display: flex;
             align-items: center;
+            justify-content: center;
             gap: 8px;
             flex-wrap: wrap;
         }
@@ -100,6 +103,18 @@
             color: #f59e0b;
         }
 
+        .storage-size-pill {
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 20px;
+            background: var(--table-bg);
+            border: 1px solid var(--cell-border);
+            color: var(--instructions-color);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
         .sheets-bar {
             display: flex;
             align-items: center;
@@ -113,19 +128,20 @@
         }
 
         .sheet-tab {
-            padding: 8px 14px;
+            padding: 8px 12px;
             background-color: var(--tab-bg);
             color: var(--tab-text);
             border: 1px solid transparent;
             border-radius: 7px;
             cursor: pointer;
             font-weight: 600;
-            font-size: 0.86rem;
+            font-size: 0.85rem;
             transition: all 0.2s ease;
             white-space: nowrap;
             user-select: none;
             display: inline-flex;
             align-items: center;
+            gap: 6px;
         }
 
         .sheet-tab:hover {
@@ -141,6 +157,14 @@
 
         .sheet-tab.dragging {
             opacity: 0.4;
+        }
+
+        .tab-count {
+            font-size: 0.72rem;
+            padding: 1px 6px;
+            border-radius: 10px;
+            background: rgba(0, 0, 0, 0.22);
+            font-weight: 700;
         }
 
         .main-tab {
@@ -164,18 +188,17 @@
             margin-left: auto;
             color: white !important;
         }
-
         .instructions {
             text-align: center;
             margin-bottom: 14px;
-            font-size: 0.85rem;
-            line-height: 1.5;
+            font-size: 0.83rem;
+            line-height: 1.55;
             color: var(--instructions-color);
             background: var(--table-bg);
             padding: 10px 16px;
             border-radius: 8px;
             border: 1px solid var(--cell-border);
-            max-width: 1050px;
+            max-width: 1220px;
             margin-left: auto;
             margin-right: auto;
         }
@@ -194,7 +217,7 @@
             display: flex;
             justify-content: center;
             gap: 10px;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
             flex-wrap: wrap;
             align-items: center;
         }
@@ -212,9 +235,14 @@
             box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
         }
 
-        button.action-btn:hover {
+        button.action-btn:hover:not(:disabled) {
             background-color: var(--btn-hover);
             transform: translateY(-1px);
+        }
+
+        button.action-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
         }
 
         button.secondary-btn {
@@ -223,8 +251,50 @@
             border: 1px solid var(--cell-border);
         }
 
-        button.secondary-btn:hover {
+        button.secondary-btn:hover:not(:disabled) {
             background-color: var(--cell-active-bg);
+        }
+
+        button.toggle-active {
+            background-color: #10b981 !important;
+            color: #ffffff !important;
+            border-color: #059669 !important;
+        }
+
+        button.wishlist-btn {
+            background-color: #7c3aed;
+            color: #ffffff;
+        }
+
+        button.wishlist-btn:hover {
+            background-color: #6d28d9;
+        }
+
+        button.route-btn {
+            background-color: #059669;
+            color: #ffffff;
+        }
+
+        button.route-btn:hover {
+            background-color: #047857;
+        }
+
+        button.warning-btn {
+            background-color: #d97706;
+            color: #ffffff;
+        }
+
+        button.warning-btn:hover {
+            background-color: #b45309;
+        }
+
+        button.danger-btn {
+            background-color: #dc2626;
+            color: #ffffff;
+        }
+
+        button.danger-btn:hover {
+            background-color: #b91c1c;
         }
 
         .filter-bar select, .filter-bar input {
@@ -233,10 +303,57 @@
             border: 1px solid var(--cell-border);
             background-color: var(--table-bg);
             color: var(--text-color);
-            font-size: 0.86rem;
-            min-width: 180px;
+            font-size: 0.85rem;
+            min-width: 165px;
         }
 
+        .sheet-skills-summary {
+            display: none;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 0 auto 14px auto;
+            padding: 8px 14px;
+            background: var(--table-bg);
+            border: 1px solid var(--cell-border);
+            border-radius: 10px;
+            max-width: 1220px;
+        }
+
+        .sheet-skills-summary.visible {
+            display: flex;
+        }
+
+        .summary-prefix {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--instructions-color);
+        }
+
+        .summary-skill-chip {
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 16px;
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            background: rgba(56, 189, 248, 0.12);
+            color: #38bdf8;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        [data-theme="light"] .summary-skill-chip {
+            color: #0369a1;
+            border-color: rgba(3, 105, 161, 0.4);
+        }
+
+        .summary-skill-chip:hover, .summary-skill-chip.active {
+            background: #0284c7;
+            color: #ffffff;
+            border-color: #38bdf8;
+            transform: translateY(-1px);
+        }
         .table-container {
             overflow: auto;
             max-height: 74vh;
@@ -263,7 +380,7 @@
             font-weight: 700;
             font-size: 0.95rem;
             color: var(--text-color);
-            min-width: 210px;
+            min-width: 230px;
             cursor: pointer;
             user-select: none;
             position: sticky;
@@ -284,7 +401,7 @@
 
         .corner-th {
             cursor: default;
-            min-width: 65px;
+            min-width: 76px;
             left: 0;
             z-index: 20;
         }
@@ -300,20 +417,81 @@
             text-align: center;
             font-weight: 700;
             color: var(--text-color);
-            min-width: 65px;
-            width: 65px;
-            height: 205px;
+            min-width: 76px;
+            width: 76px;
+            height: 245px;
             cursor: pointer;
             user-select: none;
             position: sticky;
             left: 0;
             z-index: 5;
             transition: background-color 0.2s, color 0.2s;
+            padding: 4px;
+        }
+
+        table.compact-mode .row-header {
+            height: 118px;
         }
 
         .row-header:hover {
+            background-color: var(--cell-active-bg);
+        }
+
+        .row-header.main-row-header:hover {
             background-color: #10b981;
             color: white;
+        }
+
+        tr.row-next-roll th.row-header {
+            border-left: 4px solid #38bdf8;
+            background-color: rgba(56, 189, 248, 0.16);
+        }
+
+        .next-roll-tag {
+            display: block;
+            font-size: 9px;
+            font-weight: 800;
+            color: #38bdf8;
+            margin-top: 2px;
+            letter-spacing: 0.3px;
+        }
+
+        [data-theme="light"] .next-roll-tag {
+            color: #0284c7;
+        }
+
+        .row-tools {
+            display: none;
+            flex-direction: column;
+            gap: 3px;
+            margin-top: 6px;
+            align-items: center;
+        }
+
+        .row-header:hover .row-tools {
+            display: flex;
+        }
+
+        .row-tool-btn {
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            border: 1px solid var(--cell-border);
+            background: var(--table-bg);
+            color: var(--text-color);
+            cursor: pointer;
+            width: 56px;
+            font-weight: 700;
+        }
+
+        .row-tool-btn:hover {
+            background: #2563eb;
+            color: #fff;
+        }
+
+        .row-tool-btn.del-row:hover {
+            background: #ef4444;
+            color: #fff;
         }
 
         tr.row-done td.data-cell {
@@ -338,7 +516,6 @@
         tr.row-done .row-done-label {
             color: #ffffff;
         }
-
         tr:nth-child(even) td.data-cell {
             background-color: var(--row-even);
         }
@@ -348,8 +525,8 @@
         }
 
         td.data-cell {
-            width: 210px;
-            height: 205px;
+            width: 230px;
+            height: 245px;
             border-right: 1px solid var(--cell-border);
             border-bottom: 1px solid var(--cell-border);
             text-align: center;
@@ -358,6 +535,46 @@
             cursor: pointer;
             transition: all 0.15s ease;
             padding: 8px;
+        }
+
+        table.compact-mode td.data-cell {
+            height: 118px;
+            width: 270px;
+            padding: 6px;
+        }
+
+        table.compact-mode .cell-content-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-align: left;
+            height: 100%;
+        }
+
+        table.compact-mode td.data-cell img {
+            max-width: 82px;
+            max-height: 92px;
+            margin: 0;
+            flex-shrink: 0;
+        }
+
+        table.compact-mode .cell-fields-wrap {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        /* No modo compacto, oculta anotação livre e exibe apenas skills + etiquetas rápidas */
+        table.compact-mode .cell-note-input {
+            display: none;
+        }
+
+        table.compact-mode .cell-quick-tags {
+            display: flex;
+            justify-content: flex-start;
+            margin-top: 0;
         }
 
         td.data-cell.drag-over {
@@ -369,9 +586,30 @@
         .empty-hint {
             font-size: 0.74rem;
             color: var(--instructions-color);
-            opacity: 0.45;
-            pointer-events: none;
+            opacity: 0.6;
             line-height: 1.4;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .upload-cell-btn {
+            padding: 4px 9px;
+            font-size: 11px;
+            border-radius: 5px;
+            border: 1px solid var(--cell-border);
+            background: var(--header-bg);
+            color: var(--text-color);
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.15s;
+        }
+
+        .upload-cell-btn:hover {
+            background: #2563eb;
+            color: #fff;
+            border-color: #2563eb;
         }
 
         td.data-cell.active {
@@ -380,9 +618,15 @@
             background-color: var(--cell-active-bg) !important;
         }
 
+        td.data-cell.skill-highlighted {
+            outline: 3px solid #38bdf8 !important;
+            outline-offset: -3px;
+            background-color: rgba(56, 189, 248, 0.16) !important;
+        }
+
         td.data-cell img {
             max-width: 100%;
-            max-height: 122px;
+            max-height: 108px;
             border-radius: 6px;
             object-fit: contain;
             transition: transform 0.2s ease;
@@ -395,10 +639,35 @@
             transform: scale(1.03);
         }
 
+        .cell-skills-input {
+            width: 100%;
+            margin-top: 4px;
+            padding: 3px 6px;
+            font-size: 10.5px;
+            font-weight: 700;
+            border-radius: 5px;
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            background-color: rgba(56, 189, 248, 0.1);
+            color: #38bdf8;
+            text-align: center;
+            outline: none;
+            transition: border-color 0.15s;
+        }
+
+        [data-theme="light"] .cell-skills-input {
+            color: #0369a1;
+            border-color: rgba(3, 105, 161, 0.4);
+            background-color: rgba(3, 105, 161, 0.08);
+        }
+
+        .cell-skills-input:focus {
+            border-color: #38bdf8;
+        }
+
         .cell-note-input {
             width: 100%;
-            margin-top: 6px;
-            padding: 4px 6px;
+            margin-top: 3px;
+            padding: 3px 6px;
             font-size: 11px;
             border-radius: 5px;
             border: 1px solid var(--cell-border);
@@ -413,6 +682,37 @@
             border-color: #3b82f6;
         }
 
+        /* Etiquetas Rápidas com 1 Clique */
+        .cell-quick-tags {
+            display: flex;
+            justify-content: center;
+            gap: 4px;
+            margin-top: 4px;
+            flex-wrap: wrap;
+        }
+
+        .qtag-btn {
+            font-size: 9.5px;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 4px;
+            border: 1px solid var(--cell-border);
+            background: var(--header-bg);
+            color: var(--instructions-color);
+            cursor: pointer;
+            transition: all 0.12s;
+        }
+
+        .qtag-btn:hover {
+            filter: brightness(1.15);
+            transform: scale(1.05);
+        }
+
+        .qtag-btn.active {
+            background: #2563eb;
+            color: #fff;
+            border-color: #3b82f6;
+        }
         .cell-info {
             font-size: 11px;
             font-weight: 700;
@@ -429,10 +729,25 @@
             white-space: nowrap;
         }
 
+        .cell-skills-badge {
+            font-size: 10px;
+            font-weight: 700;
+            color: #38bdf8;
+            margin-top: 3px;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        [data-theme="light"] .cell-skills-badge {
+            color: #0369a1;
+        }
+
         .cell-note-badge {
             font-size: 10px;
             color: var(--instructions-color);
-            margin-top: 3px;
+            margin-top: 2px;
             max-width: 100%;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -468,6 +783,7 @@
         .favorite-btn { top: 6px; right: 6px; }
         .delete-btn   { top: 6px; left: 6px; color: #ef4444 !important; font-weight: bold; }
         .zoom-btn     { top: 36px; right: 6px; }
+        .ocr-btn      { top: 36px; left: 6px; font-size: 11px; }
 
         td.data-cell:hover .favorite-btn,
         td.data-cell.favorited .favorite-btn {
@@ -475,7 +791,8 @@
         }
 
         td.data-cell:has(img):hover .delete-btn,
-        td.data-cell:has(img):hover .zoom-btn {
+        td.data-cell:has(img):hover .zoom-btn,
+        td.data-cell:has(img):hover .ocr-btn {
             display: flex;
         }
 
@@ -489,12 +806,15 @@
             color: #f59e0b;
         }
 
-        /* Modal de Zoom (Lightbox) com Navegação 2D e Scroll Zoom */
+        td.data-cell.wishlist-match {
+            outline: 2px solid #10b981 !important;
+            background-color: rgba(16, 185, 129, 0.12) !important;
+        }
         .zoom-modal {
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.88);
+            background: rgba(0, 0, 0, 0.9);
             backdrop-filter: blur(6px);
             z-index: 1000;
             align-items: center;
@@ -515,14 +835,50 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            width: 100%;
-            height: 82vh;
+            gap: 16px;
+            width: 92vw;
+            height: 70vh;
             pointer-events: none;
+        }
+
+        .zoom-pane {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            max-width: 100%;
+            position: relative;
+        }
+
+        .zoom-stage.compare-active .zoom-pane {
+            width: 48%;
+            background: rgba(15, 23, 42, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            padding: 10px;
+        }
+
+        .compare-pane-badge {
+            display: none;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #fbbf24;
+            background: rgba(15, 23, 42, 0.9);
+            padding: 4px 12px;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            pointer-events: auto;
+        }
+
+        .zoom-stage.compare-active .compare-pane-badge {
+            display: inline-block;
         }
 
         .zoom-modal img {
             max-width: 84vw;
-            max-height: 78vh;
+            max-height: 66vh;
             border-radius: 10px;
             box-shadow: 0 12px 40px rgba(0, 0, 0, 0.75);
             border: 2px solid rgba(255, 255, 255, 0.15);
@@ -531,6 +887,11 @@
             cursor: grab;
             user-select: none;
             pointer-events: auto;
+        }
+
+        .zoom-stage.compare-active img {
+            max-width: 100%;
+            max-height: 58vh;
         }
 
         .zoom-modal img.zoomed {
@@ -566,36 +927,53 @@
             cursor: not-allowed;
         }
 
-        .zoom-prev { left: 20px; }
-        .zoom-next { right: 20px; }
-
+        .zoom-prev { left: 16px; }
+        .zoom-next { right: 16px; }
         .zoom-top-bar {
             position: fixed;
-            top: 16px;
+            top: 14px;
             left: 50%;
             transform: translateX(-50%);
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             z-index: 1010;
+            flex-wrap: wrap;
+            justify-content: center;
         }
 
-        .zoom-element-btn {
+        .zoom-element-btn, .zoom-compare-btn {
             background: rgba(30, 41, 59, 0.92);
             color: #fbbf24;
             border: 1px solid rgba(251, 191, 36, 0.45);
             border-radius: 20px;
-            padding: 7px 16px;
-            font-size: 0.85rem;
+            padding: 7px 14px;
+            font-size: 0.82rem;
             font-weight: 700;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
             transition: all 0.2s;
         }
 
-        .zoom-element-btn:hover:not(:disabled) {
+        .zoom-compare-btn {
+            color: #38bdf8;
+            border-color: rgba(56, 189, 248, 0.45);
+        }
+
+        .zoom-compare-btn.active {
+            background: #0284c7;
+            color: #ffffff;
+            border-color: #38bdf8;
+        }
+
+        .zoom-compare-btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+
+        .zoom-element-btn:hover:not(:disabled), .zoom-compare-btn:hover:not(:disabled) {
             background: #2563eb;
             color: #fff;
             border-color: #3b82f6;
@@ -617,21 +995,309 @@
             cursor: pointer;
         }
 
-        .zoom-caption {
+        .zoom-bottom-bar {
             position: fixed;
-            bottom: 16px;
+            bottom: 12px;
             left: 50%;
             transform: translateX(-50%);
-            color: #f8fafc;
-            font-size: 0.9rem;
-            font-weight: 600;
-            background: rgba(30, 41, 59, 0.9);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            padding: 8px 18px;
-            border-radius: 20px;
-            text-align: center;
-            max-width: 92vw;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 7px;
+            background: rgba(15, 23, 42, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 10px 18px;
+            border-radius: 16px;
+            max-width: 95vw;
             z-index: 1010;
+            cursor: default;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+        }
+
+        .zoom-caption {
+            color: #f8fafc;
+            font-size: 0.86rem;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .zoom-actions-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .zoom-skills-input {
+            background: rgba(14, 116, 144, 0.28);
+            color: #7dd3fc;
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-size: 0.83rem;
+            font-weight: 700;
+            min-width: 230px;
+            max-width: 340px;
+            outline: none;
+        }
+
+        .zoom-note-input {
+            background: rgba(30, 41, 59, 0.95);
+            color: #f8fafc;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-size: 0.83rem;
+            min-width: 210px;
+            max-width: 300px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .zoom-note-input:focus, .zoom-skills-input:focus {
+            border-color: #3b82f6;
+        }
+
+        .zoom-fav-btn {
+            background: rgba(30, 41, 59, 0.95);
+            color: #cbd5e1;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 8px;
+            padding: 6px 14px;
+            font-size: 0.83rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .zoom-fav-btn:hover {
+            border-color: #f59e0b;
+            color: #fbbf24;
+        }
+
+        .zoom-fav-btn.active {
+            background: rgba(245, 158, 11, 0.22);
+            color: #fbbf24;
+            border-color: #f59e0b;
+        }
+        .custom-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.82);
+            backdrop-filter: blur(4px);
+            z-index: 1100;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .custom-modal.open {
+            display: flex;
+        }
+
+        .modal-card {
+            background: var(--table-bg);
+            color: var(--text-color);
+            border: 1px solid var(--cell-border);
+            border-radius: 14px;
+            max-width: 820px;
+            width: 100%;
+            max-height: 86vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .modal-header {
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--cell-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--header-bg);
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            font-size: 1.15rem;
+            color: var(--title-color);
+        }
+
+        .modal-body {
+            padding: 16px 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .modal-footer {
+            padding: 12px 20px;
+            border-top: 1px solid var(--cell-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--header-bg);
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .wishlist-mode-box {
+            background: var(--header-bg);
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--cell-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 0.85rem;
+        }
+
+        .wishlist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 8px;
+        }
+
+        .wishlist-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 10px;
+            border-radius: 6px;
+            border: 1px solid var(--cell-border);
+            background: var(--input-bg);
+            font-size: 0.8rem;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .wishlist-item:hover {
+            border-color: #7c3aed;
+        }
+
+        /* Estilos da Rota de Craft */
+        .route-summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .stat-box {
+            background: var(--header-bg);
+            border: 1px solid var(--cell-border);
+            border-radius: 10px;
+            padding: 10px 14px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #38bdf8;
+        }
+
+        .stat-box.target .stat-value { color: #10b981; }
+        .stat-box.burn .stat-value { color: #f59e0b; }
+
+        .stat-label {
+            font-size: 0.78rem;
+            color: var(--instructions-color);
+            margin-top: 2px;
+        }
+
+        .step-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 14px;
+            border-radius: 10px;
+            background: var(--input-bg);
+            border: 1px solid var(--cell-border);
+            border-left: 4px solid #3b82f6;
+            flex-wrap: wrap;
+            transition: opacity 0.2s ease;
+        }
+
+        .step-card.craft-target {
+            border-left-color: #10b981;
+            background: rgba(16, 185, 129, 0.07);
+        }
+
+        .step-card.craft-choice {
+            border-left-color: #a855f7;
+            background: rgba(168, 85, 247, 0.08);
+        }
+
+        .step-card.craft-burn {
+            border-left-color: #64748b;
+        }
+
+        .step-card.step-done {
+            opacity: 0.48;
+            border-left-color: #10b981;
+        }
+
+        .step-card.step-done .step-title,
+        .step-card.step-done .step-detail {
+            text-decoration: line-through;
+        }
+
+        .step-left {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            flex: 1;
+            min-width: 240px;
+        }
+
+        .step-badge {
+            background: var(--header-bg);
+            border: 1px solid var(--cell-border);
+            border-radius: 8px;
+            padding: 6px 8px;
+            font-size: 0.76rem;
+            font-weight: 800;
+            min-width: 82px;
+            text-align: center;
+        }
+
+        .step-card.craft-target .step-badge { color: #10b981; border-color: rgba(16, 185, 129, 0.4); }
+        .step-card.craft-choice .step-badge { color: #c084fc; border-color: rgba(168, 85, 247, 0.4); }
+
+        .step-title {
+            font-weight: 700;
+            font-size: 0.93rem;
+            margin-bottom: 3px;
+        }
+
+        .step-detail {
+            font-size: 0.81rem;
+            color: var(--instructions-color);
+            line-height: 1.45;
+        }
+
+        .skill-pill {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.14);
+            color: #38bdf8;
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            padding: 1px 7px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-top: 3px;
         }
 
         @keyframes fadeIn {
@@ -646,9 +1312,15 @@
         <h1>Comparador de Armas Gogma-Artianas</h1>
         <div class="storage-bar">
             <span class="save-badge" id="saveStatus">💾 Salvo automaticamente</span>
+            <span class="storage-size-pill" id="storageSizePill" title="Espaço ocupado pelos prints no navegador">📦 Calculando...</span>
+            <button class="action-btn secondary-btn" onclick="optimizeAllStorage()" title="Recomprimir imagens antigas para WebP e liberar espaço">🧹 Otimizar Espaço</button>
+            <button class="action-btn wishlist-btn" id="wishlistOpenBtn" onclick="openWishlistModal()" title="Definir skills desejadas para favoritar automaticamente">🎯 Skills Desejadas (0)</button>
+            <button class="action-btn secondary-btn" id="undoBtn" onclick="undoLastAction()" disabled title="Desfazer última alteração (Ctrl+Z)">↩️ Desfazer</button>
             <button class="action-btn secondary-btn" onclick="exportBackup()" title="Baixar arquivo de backup">⬇️ Exportar Backup</button>
             <button class="action-btn secondary-btn" onclick="document.getElementById('importFile').click()" title="Restaurar arquivo de backup">⬆️ Importar Backup</button>
             <input type="file" id="importFile" accept=".json" style="display:none" onchange="importBackup(event)">
+            <input type="file" id="cellFileInput" accept="image/*" style="display:none" onchange="handleCellFileSelect(event)">
+            <button class="action-btn danger-btn" onclick="clearAllSheetsData()" title="Apagar imagens, skills, notas e favoritos de TODAS as planilhas">⚠️ Limpar Tudo</button>
             <button class="action-btn secondary-btn" onclick="toggleTheme()" id="themeBtn">☀️ Modo Claro</button>
         </div>
     </header>
@@ -656,7 +1328,7 @@
     <div class="sheets-bar" id="sheetsBar"></div>
 
     <div class="instructions">
-        Clique na célula e aperte <kbd>Ctrl</kbd>+<kbd>V</kbd> ou <strong>arraste uma imagem</strong> • <strong>Duplo clique</strong> (ou 🔍) amplia • No zoom: use o <strong>scroll</strong> para ampliar (1x–5x), <strong>arraste</strong> para mover, <kbd>⬅️</kbd><kbd>➡️</kbd> muda o print e <kbd>⬆️</kbd><kbd>⬇️</kbd> troca o elemento.
+        Cole (<kbd>Ctrl</kbd>+<kbd>V</kbd>), <strong>arraste um print</strong> ou clique em <strong>📁 Arquivo</strong> • Marcar <strong>🏆 God Roll</strong>, <strong>🔥 Quase</strong> ou <strong>🧪 Testar</strong> favorita e envia direto para <strong>⭐ Principal</strong> • Use <strong>🗺️ Rota de Craft</strong> para otimizar materiais.
     </div>
 
     <div class="controls" id="controlsBar">
@@ -664,7 +1336,13 @@
         <button class="action-btn" onclick="removeLine()">- Linha</button>
         <button class="action-btn" onclick="addColumn()">+ Coluna</button>
         <button class="action-btn" onclick="removeColumn()">- Coluna</button>
+        <button class="action-btn secondary-btn" id="autoNextBtn" onclick="toggleAutoAdvance()" title="Ao colar ou enviar uma imagem, avança automaticamente para a linha de baixo">⬇️ Avançar Linha: OFF</button>
+        <button class="action-btn secondary-btn" id="compactModeBtn" onclick="toggleCompactMode()" title="Alternar entre visualização normal e grade compacta">📐 Modo Compacto: OFF</button>
+        <button class="action-btn secondary-btn" onclick="rescanCurrentSheetOcr()" title="Reler as habilidades de todas as imagens desta planilha">🔄 Reler Skills</button>
+        <button class="action-btn warning-btn" onclick="clearCurrentSheetData()" title="Apagar imagens, skills, anotações e favoritos apenas desta planilha">🧹 Limpar Planilha</button>
     </div>
+
+    <div class="sheet-skills-summary" id="sheetSkillsSummary"></div>
 
     <div class="filter-bar" id="mainFilterBar" style="display:none;">
         <select id="filterWeapon" onchange="renderMainBoard()">
@@ -673,33 +1351,550 @@
         <select id="filterElement" onchange="renderMainBoard()">
             <option value="">Todos os Elementos</option>
         </select>
-        <input type="text" id="filterNote" placeholder="Filtrar por anotação..." oninput="renderMainBoard()">
+        <select id="filterSetSkill" onchange="renderMainBoard()">
+            <option value="">Todas Habilidades de Conjunto</option>
+        </select>
+        <select id="filterGroupSkill" onchange="renderMainBoard()">
+            <option value="">Todas Habilidades de Grupo</option>
+        </select>
+        <input type="text" id="filterNote" placeholder="Buscar por skill ou anotação..." oninput="renderMainBoard()">
         <button class="action-btn secondary-btn" onclick="clearMainFilters()">Limpar Filtros</button>
+        <button class="action-btn route-btn" onclick="openCraftRouteModal()" title="Gerar passo a passo otimizado dos rolls pendentes">🗺️ Rota de Craft</button>
+        <button class="action-btn" onclick="copyFavoritesSummary()" title="Copiar resumo dos favoritos visíveis">📋 Copiar Resumo</button>
     </div>
 
     <div class="table-container">
         <table id="comparisonTable"></table>
     </div>
 
+    <!-- Modal de Zoom -->
     <div class="zoom-modal" id="zoomModal" onclick="closeZoom(event)">
         <div class="zoom-top-bar" onclick="event.stopPropagation()">
+            <button class="zoom-compare-btn" id="zoomCompareBtn" onclick="toggleCompareMode()" title="Fixar imagem atual e comparar apenas com os outros favoritos desta mesma linha">⚖️ Comparar Linha</button>
             <button class="zoom-element-btn" id="zoomUpBtn" onclick="navigateZoomElement(-1)" title="Trocar elemento nesta linha (Seta para Cima)">⬆️ Próximo Elemento</button>
             <button class="zoom-level-pill" id="zoomLevelPill" onclick="resetZoomState()" title="Clique para resetar zoom">100%</button>
         </div>
-        <button class="zoom-nav zoom-prev" id="zoomPrevBtn" onclick="event.stopPropagation(); navigateZoomWithinColumn(-1)" title="Print anterior no elemento (Seta Esquerda)">❮</button>
-        <div class="zoom-stage">
-            <img id="zoomedImg" src="" alt="Imagem Ampliada" onclick="event.stopPropagation()">
+        <button class="zoom-nav zoom-prev" id="zoomPrevBtn" onclick="event.stopPropagation(); navigateZoomWithinColumn(-1)" title="Print anterior (Seta Esquerda)">❮</button>
+        <div class="zoom-stage" id="zoomStage">
+            <div class="zoom-pane" id="comparePinnedPane" style="display:none;">
+                <span class="compare-pane-badge" id="comparePinnedLabel">📌 Fixada</span>
+                <img id="comparePinnedImg" src="" alt="Imagem Fixada" onclick="event.stopPropagation()">
+            </div>
+            <div class="zoom-pane">
+                <span class="compare-pane-badge" id="compareActiveLabel">🔍 Navegando</span>
+                <img id="zoomedImg" src="" alt="Imagem Ampliada" onclick="event.stopPropagation()">
+            </div>
         </div>
-        <button class="zoom-nav zoom-next" id="zoomNextBtn" onclick="event.stopPropagation(); navigateZoomWithinColumn(1)" title="Próximo print no elemento (Seta Direita)">❯</button>
-        <div class="zoom-caption" id="zoomCaption"></div>
+        <button class="zoom-nav zoom-next" id="zoomNextBtn" onclick="event.stopPropagation(); navigateZoomWithinColumn(1)" title="Próximo print (Seta Direita)">❯</button>
+        <div class="zoom-bottom-bar" onclick="event.stopPropagation()">
+            <div class="zoom-caption" id="zoomCaption"></div>
+            <div class="zoom-actions-row" id="zoomQuickTagsRow"></div>
+            <div class="zoom-actions-row">
+                <input type="text" id="zoomSkillsInput" class="zoom-skills-input" placeholder="Skills (Conjunto + Grupo)..." oninput="updateZoomSkills(this.value)">
+                <input type="text" id="zoomNoteInput" class="zoom-note-input" placeholder="Anotação livre..." oninput="updateZoomNote(this.value)">
+                <button type="button" id="zoomFavBtn" class="zoom-fav-btn" onclick="toggleZoomFavorite()">★ Favoritar</button>
+            </div>
+        </div>
     </div>
 
+    <!-- Modal de Skills Desejadas (Wishlist) -->
+    <div class="custom-modal" id="wishlistModal" onclick="if(event.target.id==='wishlistModal') closeWishlistModal()">
+        <div class="modal-card" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h2>🎯 Skills Desejadas (Auto-Favoritar God Rolls)</h2>
+                <button class="action-btn secondary-btn" onclick="closeWishlistModal()">✕ Fechar</button>
+            </div>
+            <div class="modal-body">
+                <div class="wishlist-mode-box">
+                    <span><strong>Regra para Auto-Favoritar:</strong></span>
+                    <select id="wishlistMatchMode" onchange="saveWishlistSettings()" style="padding:6px 10px; border-radius:6px; border:1px solid var(--cell-border); background:var(--table-bg); color:var(--text-color);">
+                        <option value="any">Favoritar se tiver QUALQUER uma das skills marcadas</option>
+                        <option value="both">Favoritar SOMENTE se tiver Conjunto E Grupo marcados juntos</option>
+                    </select>
+                </div>
+                <div>
+                    <h3 style="margin:0 0 8px 0; font-size:0.95rem; color:var(--title-color);">Habilidades Bônus de Conjunto (21)</h3>
+                    <div class="wishlist-grid" id="wishlistSetGrid"></div>
+                </div>
+                <div>
+                    <h3 style="margin:0 0 8px 0; font-size:0.95rem; color:var(--title-color);">Habilidades de Grupo (15)</h3>
+                    <div class="wishlist-grid" id="wishlistGroupGrid"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="action-btn danger-btn" onclick="clearWishlist()">Limpar Seleção</button>
+                <button class="action-btn" onclick="closeWishlistModal()">Concluir</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Rota de Craft Interativa -->
+    <div class="custom-modal" id="craftRouteModal" onclick="if(event.target.id==='craftRouteModal') closeCraftRouteModal()">
+        <div class="modal-card" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h2 id="craftRouteTitle">🗺️ Rota de Craft Otimizada</h2>
+                <button class="action-btn secondary-btn" onclick="closeCraftRouteModal()">✕ Fechar</button>
+            </div>
+            <div class="modal-body" id="craftRouteBody"></div>
+            <div class="modal-footer">
+                <span style="font-size:0.8rem; color:var(--instructions-color);">Marque os passos como feitos para acompanhar o progresso em tempo real.</span>
+                <button class="action-btn route-btn" onclick="copyCraftRouteText()">📋 Copiar Rota</button>
+            </div>
+        </div>
+    </div>
     <script>
         const weaponNames = [
             "Arco", "Berrante de Caça", "Duplas-lâminas", "Espada e Escudo", 
             "Espada Longa", "Espadão", "Fuzilarco Leve", "Fuzilarco Pesado", 
             "Glaive Inseto", "Lâmina Dínamo (Lâmina de Carga)", "Lança", "Lançarma", "Martelo", "Transmachado"
         ];
+
+        const QUICK_TAGS = [
+            { id: "🏆 God Roll", label: "🏆 God Roll" },
+            { id: "🔥 Quase", label: "🔥 Quase" },
+            { id: "🧪 Testar", label: "🧪 Testar" }
+        ];
+
+        const SET_BONUS_SKILLS = [
+            { en: "Arkveld's Hunger", pt: "Fome de Arkveld" },
+            { en: "Blangonga's Spirit", pt: "Espírito de Blangonga" },
+            { en: "Doshaguma's Might", pt: "Força de Doshaguma" },
+            { en: "Ebony Odogaron's Power", pt: "Poder de Odogaron Negro" },
+            { en: "Fulgur Anjanath's Will", pt: "Vontade de Anjanath Fulgurante" },
+            { en: "Gogmapocalypse", pt: "Gogmapocalipse" },
+            { en: "Gore Magala's Tyranny", pt: "Tirania de Gore Magala" },
+            { en: "Gravios's Protection", pt: "Proteção de Gravios" },
+            { en: "Guardian Arkveld's Vitality", pt: "Vitalidade de Arkveld Guardião" },
+            { en: "Jin Dahaad's Revolt", pt: "Revolta de Jin Dahaad" },
+            { en: "Leviathan's Fury", pt: "Fúria de Leviatã" },
+            { en: "Mizutsune's Prowess", pt: "Proeza de Mizutsune" },
+            { en: "Nu Udra's Mutiny", pt: "Motim de Nu Udra" },
+            { en: "Omega Resonance", pt: "Ressonância Omega" },
+            { en: "Rathalos's Flare", pt: "Labareda de Rathalos" },
+            { en: "Rey Dau's Voltage", pt: "Voltagem de Rey Dau" },
+            { en: "Seregios's Tenacity", pt: "Tenacidade de Seregios" },
+            { en: "Soul of the Dark Knight", pt: "Alma do Cavaleiro Negro" },
+            { en: "Uth Duna's Cover", pt: "Véu de Uth Duna" },
+            { en: "Xu Wu's Vigor", pt: "Vigor de Xu Wu" },
+            { en: "Zoh Shia's Pulse", pt: "Pulso de Zoh Shia" }
+        ];
+
+        const GROUP_SKILLS = [
+            { en: "Alluring Pelt", pt: "Pelica Sedutora" },
+            { en: "Buttery Leathercraft", pt: "Couro Macio" },
+            { en: "Flexible Leathercraft", pt: "Couro Flexível" },
+            { en: "Fortifying Pelt", pt: "Pelica Fortificante" },
+            { en: "Glory's Favor", pt: "Favor da Glória" },
+            { en: "Guardian's Protection", pt: "Proteção de Guardião" },
+            { en: "Guardian's Pulse", pt: "Pulso de Guardião" },
+            { en: "Imparted Wisdom", pt: "Sabedoria Transmitida" },
+            { en: "Lord's Favor", pt: "Benevolência Máxima" },
+            { en: "Lord's Fury", pt: "Fúria Máxima" },
+            { en: "Lord's Soul", pt: "Alma do Senhor" },
+            { en: "Neopteron Alert", pt: "Alerta de Neopteronte" },
+            { en: "Neopteron Camouflage", pt: "Camuflagem Neopteronte" },
+            { en: "Scale Layering", pt: "Escamas Sobrepostas" },
+            { en: "Scaling Prowess", pt: "Escamas Superiores" }
+        ];
+        function normalizeSkillText(str) {
+            return (str || "")
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/[^a-z0-9\s]/g, " ")
+                .replace(/\s+/g, " ")
+                .trim();
+        }
+
+        function levenshteinDistance(a, b) {
+            const m = a.length, n = b.length;
+            if (m === 0) return n;
+            if (n === 0) return m;
+            const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+            for (let i = 0; i <= m; i++) dp[i][0] = i;
+            for (let j = 0; j <= n; j++) dp[0][j] = j;
+            for (let i = 1; i <= m; i++) {
+                for (let j = 1; j <= n; j++) {
+                    const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+                    dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+                }
+            }
+            return dp[m][n];
+        }
+
+        function findBestSkillMatch(ocrRawText, skillCatalog) {
+            const cleanFull = normalizeSkillText(ocrRawText);
+            if (!cleanFull) return null;
+
+            const lines = ocrRawText
+                .split(/\r?\n/)
+                .map(l => normalizeSkillText(l))
+                .filter(l => l.length >= 5);
+
+            let bestMatch = null;
+            let bestScore = 0;
+
+            skillCatalog.forEach(item => {
+                const candidates = [
+                    { norm: normalizeSkillText(item.en), display: item.en, enKey: item.en },
+                    { norm: normalizeSkillText(item.pt), display: item.pt, enKey: item.en }
+                ];
+
+                candidates.forEach(cand => {
+                    if (cleanFull.includes(cand.norm)) {
+                        if (1.0 > bestScore) {
+                            bestScore = 1.0;
+                            bestMatch = { display: cand.display, enKey: cand.enKey };
+                        }
+                        return;
+                    }
+
+                    lines.forEach(line => {
+                        const dist = levenshteinDistance(line, cand.norm);
+                        const maxLen = Math.max(line.length, cand.norm.length);
+                        const similarity = 1 - dist / maxLen;
+                        if (similarity > bestScore && similarity >= 0.62) {
+                            bestScore = similarity;
+                            bestMatch = { display: cand.display, enKey: cand.enKey };
+                        }
+                    });
+                });
+            });
+
+            return bestMatch;
+        }
+
+        function matchCatalogInText(skillsText, catalog) {
+            const normText = normalizeSkillText(skillsText);
+            if (!normText) return null;
+            for (const item of catalog) {
+                if (normText.includes(normalizeSkillText(item.en)) || normText.includes(normalizeSkillText(item.pt))) {
+                    return item.en;
+                }
+            }
+            return null;
+        }
+        let ocrWorkerPromise = null;
+        const ocrQueue = [];
+        let isOcrRunning = false;
+
+        async function getOcrWorker() {
+            if (!window.Tesseract) return null;
+            if (!ocrWorkerPromise) {
+                ocrWorkerPromise = (async () => {
+                    const worker = await Tesseract.createWorker('eng+por');
+                    return worker;
+                })();
+            }
+            return ocrWorkerPromise;
+        }
+
+        function prepareImageForOcr(dataUrl) {
+            return new Promise((resolve) => {
+                const img = new Image();
+                img.onload = () => {
+                    let sx = 0, sy = 0, sw = img.width, sh = img.height;
+
+                    const aspect = img.width / img.height;
+                    if (aspect >= 1.45 && img.width > 900) {
+                        sx = Math.floor(img.width * 0.52);
+                        sy = Math.floor(img.height * 0.15);
+                        sw = Math.floor(img.width * 0.46);
+                        sh = Math.floor(img.height * 0.75);
+                    }
+
+                    const scale = sw < 600 ? 3 : 1.5;
+                    const canvas = document.createElement('canvas');
+                    canvas.width = Math.round(sw * scale);
+                    canvas.height = Math.round(sh * scale);
+
+                    const ctx = canvas.getContext('2d');
+                    ctx.imageSmoothingEnabled = true;
+                    ctx.imageSmoothingQuality = 'high';
+                    ctx.drawImage(img, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
+
+                    const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                    const d = imgData.data;
+                    const contrast = 1.45;
+                    const intercept = 128 * (1 - contrast);
+
+                    for (let i = 0; i < d.length; i += 4) {
+                        const gray = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+                        const adj = Math.min(255, Math.max(0, gray * contrast + intercept));
+                        d[i] = d[i + 1] = d[i + 2] = adj;
+                    }
+                    ctx.putImageData(imgData, 0, 0);
+
+                    resolve(canvas.toDataURL('image/png'));
+                };
+                img.onerror = () => resolve(dataUrl);
+                img.src = dataUrl;
+            });
+        }
+
+        function enqueueOcrJob(sheetIdx, cellKey) {
+            const sheet = sheets[sheetIdx];
+            if (!sheet || !sheet.data || !sheet.data[cellKey] || !sheet.data[cellKey].img) return;
+            sheet.data[cellKey].ocrLoading = true;
+            if (currentSheetIndex === sheetIdx) loadCurrentSheet();
+
+            ocrQueue.push({ sheetIdx, cellKey });
+            processNextOcrJob();
+        }
+
+        async function processNextOcrJob() {
+            if (isOcrRunning || ocrQueue.length === 0) return;
+            isOcrRunning = true;
+
+            const { sheetIdx, cellKey } = ocrQueue.shift();
+            const sheet = sheets[sheetIdx];
+            const cell = sheet?.data?.[cellKey];
+
+            if (!cell || !cell.img) {
+                isOcrRunning = false;
+                processNextOcrJob();
+                return;
+            }
+
+            try {
+                const worker = await getOcrWorker();
+                if (worker) {
+                    const processedImg = await prepareImageForOcr(cell.img);
+                    const { data: { text } } = await worker.recognize(processedImg);
+
+                    const setMatch = findBestSkillMatch(text, SET_BONUS_SKILLS);
+                    const groupMatch = findBestSkillMatch(text, GROUP_SKILLS);
+
+                    const found = [];
+                    if (setMatch) found.push(setMatch.display);
+                    if (groupMatch) found.push(groupMatch.display);
+
+                    if (found.length > 0) {
+                        cell.skills = found.join(" + ");
+                    } else if (!cell.skills) {
+                        cell.skills = "";
+                    }
+
+                    evaluateWishlistAutoFavorite(cell);
+                }
+            } catch (err) {
+                console.warn("Falha no OCR:", err);
+            } finally {
+                cell.ocrLoading = false;
+            }
+
+            renderSheetsBar();
+            if (currentSheetIndex === sheetIdx) {
+                loadCurrentSheet();
+            } else if (sheets[currentSheetIndex]?.isMain) {
+                populateMainFilters();
+                renderMainBoard();
+            }
+            triggerAutoSave();
+
+            isOcrRunning = false;
+            processNextOcrJob();
+        }
+
+        function rescanCurrentSheetOcr() {
+            const sheet = sheets[currentSheetIndex];
+            if (!sheet || sheet.isMain) return;
+            const keys = Object.keys(sheet.data || {}).filter(k => sheet.data[k] && sheet.data[k].img);
+            if (keys.length === 0) {
+                alert("Não há imagens nesta planilha para reler.");
+                return;
+            }
+            keys.forEach(k => enqueueOcrJob(currentSheetIndex, k));
+        }
+        let wishlistConfig = {
+            mode: 'any',
+            setSkills: [],
+            groupSkills: []
+        };
+
+        let autoAdvanceRow = false;
+        let isCompactMode = false;
+        let activeSkillHighlight = null;
+
+        function loadWishlistSettings() {
+            try {
+                const saved = localStorage.getItem('gogma_wishlist');
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    wishlistConfig = {
+                        mode: parsed.mode || 'any',
+                        setSkills: Array.isArray(parsed.setSkills) ? parsed.setSkills : [],
+                        groupSkills: Array.isArray(parsed.groupSkills) ? parsed.groupSkills : []
+                    };
+                }
+            } catch {}
+            updateWishlistButtonBadge();
+        }
+
+        function applyWishlistToAllExistingCells() {
+            let changed = false;
+            for (let s = 1; s < sheets.length; s++) {
+                const data = sheets[s].data || {};
+                Object.values(data).forEach(cell => {
+                    if (cell && cell.img && isCellWishlistMatch(cell) && !cell.favorited) {
+                        cell.favorited = true;
+                        changed = true;
+                    }
+                });
+            }
+            if (changed) {
+                renderSheetsBar();
+                triggerAutoSave();
+            }
+        }
+
+        function saveWishlistSettings() {
+            const modeSel = document.getElementById('wishlistMatchMode');
+            if (modeSel) wishlistConfig.mode = modeSel.value;
+            localStorage.setItem('gogma_wishlist', JSON.stringify(wishlistConfig));
+            updateWishlistButtonBadge();
+            applyWishlistToAllExistingCells();
+            if (sheets[currentSheetIndex]?.isMain) populateMainFilters();
+            loadCurrentSheet();
+        }
+
+        function updateWishlistButtonBadge() {
+            const btn = document.getElementById('wishlistOpenBtn');
+            const total = wishlistConfig.setSkills.length + wishlistConfig.groupSkills.length;
+            if (btn) btn.textContent = `🎯 Skills Desejadas (${total})`;
+        }
+
+        function isCellWishlistMatch(cell) {
+            if (!cell || !cell.skills) return false;
+            const hasWishSet = wishlistConfig.setSkills.length > 0;
+            const hasWishGroup = wishlistConfig.groupSkills.length > 0;
+            if (!hasWishSet && !hasWishGroup) return false;
+
+            const setEn = matchCatalogInText(cell.skills, SET_BONUS_SKILLS);
+            const groupEn = matchCatalogInText(cell.skills, GROUP_SKILLS);
+
+            const matchedSet = setEn && wishlistConfig.setSkills.includes(setEn);
+            const matchedGroup = groupEn && wishlistConfig.groupSkills.includes(groupEn);
+
+            if (wishlistConfig.mode === 'both' && hasWishSet && hasWishGroup) {
+                return Boolean(matchedSet && matchedGroup);
+            }
+            return Boolean(matchedSet || matchedGroup);
+        }
+
+        function evaluateWishlistAutoFavorite(cell) {
+            if (isCellWishlistMatch(cell)) {
+                cell.favorited = true;
+            }
+        }
+        function openWishlistModal() {
+            const modal = document.getElementById('wishlistModal');
+            const modeSel = document.getElementById('wishlistMatchMode');
+            const setGrid = document.getElementById('wishlistSetGrid');
+            const groupGrid = document.getElementById('wishlistGroupGrid');
+
+            modeSel.value = wishlistConfig.mode;
+            setGrid.innerHTML = '';
+            groupGrid.innerHTML = '';
+
+            SET_BONUS_SKILLS.forEach(item => {
+                const label = document.createElement('label');
+                label.className = 'wishlist-item';
+                const cb = document.createElement('input');
+                cb.type = 'checkbox';
+                cb.checked = wishlistConfig.setSkills.includes(item.en);
+                cb.onchange = () => {
+                    if (cb.checked) {
+                        if (!wishlistConfig.setSkills.includes(item.en)) wishlistConfig.setSkills.push(item.en);
+                    } else {
+                        wishlistConfig.setSkills = wishlistConfig.setSkills.filter(x => x !== item.en);
+                    }
+                    saveWishlistSettings();
+                };
+                const span = document.createElement('span');
+                span.innerHTML = `<strong>${item.pt}</strong><br><small style="opacity:0.75">${item.en}</small>`;
+                label.appendChild(cb);
+                label.appendChild(span);
+                setGrid.appendChild(label);
+            });
+
+            GROUP_SKILLS.forEach(item => {
+                const label = document.createElement('label');
+                label.className = 'wishlist-item';
+                const cb = document.createElement('input');
+                cb.type = 'checkbox';
+                cb.checked = wishlistConfig.groupSkills.includes(item.en);
+                cb.onchange = () => {
+                    if (cb.checked) {
+                        if (!wishlistConfig.groupSkills.includes(item.en)) wishlistConfig.groupSkills.push(item.en);
+                    } else {
+                        wishlistConfig.groupSkills = wishlistConfig.groupSkills.filter(x => x !== item.en);
+                    }
+                    saveWishlistSettings();
+                };
+                const span = document.createElement('span');
+                span.innerHTML = `<strong>${item.pt}</strong><br><small style="opacity:0.75">${item.en}</small>`;
+                label.appendChild(cb);
+                label.appendChild(span);
+                groupGrid.appendChild(label);
+            });
+
+            modal.classList.add('open');
+        }
+
+        function closeWishlistModal() {
+            document.getElementById('wishlistModal').classList.remove('open');
+        }
+
+        function clearWishlist() {
+            wishlistConfig.setSkills = [];
+            wishlistConfig.groupSkills = [];
+            saveWishlistSettings();
+            openWishlistModal();
+        }
+
+        function toggleAutoAdvance() {
+            autoAdvanceRow = !autoAdvanceRow;
+            const btn = document.getElementById('autoNextBtn');
+            if (btn) {
+                btn.classList.toggle('toggle-active', autoAdvanceRow);
+                btn.textContent = autoAdvanceRow ? '⬇️ Avançar Linha: ON' : '⬇️ Avançar Linha: OFF';
+            }
+        }
+
+        function toggleCompactMode() {
+            isCompactMode = !isCompactMode;
+            const btn = document.getElementById('compactModeBtn');
+            if (btn) {
+                btn.classList.toggle('toggle-active', isCompactMode);
+                btn.textContent = isCompactMode ? '📐 Modo Compacto: ON' : '📐 Modo Compacto: OFF';
+            }
+            const table = document.getElementById('comparisonTable');
+            if (table) table.classList.toggle('compact-mode', isCompactMode);
+        }
+
+        function advanceToNextRowIfEnabled(sheet, currentRow, currentCol) {
+            if (!autoAdvanceRow || !sheet || sheet.isMain) return;
+            const nextRow = currentRow + 1;
+            if (nextRow >= sheet.rows) {
+                sheet.rows++;
+            }
+            selectedCoord = { row: nextRow, col: currentCol };
+        }
+        function toggleQuickTagOnCell(cellObj, tagText) {
+            if (!cellObj) return;
+            let current = (cellObj.note || "").trim();
+            if (current.includes(tagText)) {
+                current = current.replace(tagText, "").replace(/\s{2,}/g, " ").trim();
+            } else {
+                current = current ? `${tagText} ${current}` : tagText;
+                // Ao marcar God Roll, Quase ou Testar, favorita automaticamente e vai para a aba Principal
+                if (cellObj.img) {
+                    cellObj.favorited = true;
+                }
+            }
+            cellObj.note = current;
+        }
 
         function getDefaultSheets() {
             const list = [
@@ -727,18 +1922,93 @@
 
         let sheets = getDefaultSheets();
         let currentSheetIndex = 1;
-        let selectedCell = null;
+        let selectedCoord = { row: 0, col: 0 };
+        let pendingUploadCoord = null;
         let draggedSheetIndex = null;
         let draggedCellInfo = null;
 
-        // Estado do Zoom
+        const undoStack = [];
+        const MAX_UNDO = 15;
+
+        function pushUndoState() {
+            try {
+                const snapshot = JSON.stringify(sheets);
+                undoStack.push(snapshot);
+                if (undoStack.length > MAX_UNDO) undoStack.shift();
+                updateUndoButton();
+            } catch (e) {
+                console.warn("Não foi possível salvar snapshot:", e);
+            }
+        }
+
+        function undoLastAction() {
+            if (undoStack.length === 0) return;
+            const prev = undoStack.pop();
+            sheets = JSON.parse(prev);
+            if (currentSheetIndex >= sheets.length) currentSheetIndex = 1;
+            renderSheetsBar();
+            if (sheets[currentSheetIndex].isMain) populateMainFilters();
+            loadCurrentSheet();
+            triggerAutoSave();
+            updateUndoButton();
+        }
+
+        function updateUndoButton() {
+            const btn = document.getElementById('undoBtn');
+            if (btn) {
+                btn.disabled = undoStack.length === 0;
+                btn.title = undoStack.length > 0 
+                    ? `Desfazer última alteração (${undoStack.length} disponível)` 
+                    : "Nada para desfazer";
+            }
+        }
+
+        function compressImageDataUrl(dataUrl, maxWidth = 1600, quality = 0.85) {
+            return new Promise((resolve) => {
+                const img = new Image();
+                img.onload = () => {
+                    let width = img.width;
+                    let height = img.height;
+
+                    if (width > maxWidth) {
+                        height = Math.round((height * maxWidth) / width);
+                        width = maxWidth;
+                    }
+
+                    const canvas = document.createElement('canvas');
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+
+                    const webpUrl = canvas.toDataURL('image/webp', quality);
+                    resolve(webpUrl && webpUrl.startsWith('data:image/webp') ? webpUrl : dataUrl);
+                };
+                img.onerror = () => resolve(dataUrl);
+                img.src = dataUrl;
+            });
+        }
+
+        function processImageFile(file, callback) {
+            if (!file || !file.type.startsWith('image/')) return;
+            const reader = new FileReader();
+            reader.onload = async (ev) => {
+                const compressed = await compressImageDataUrl(ev.target.result);
+                callback(compressed);
+            };
+            reader.readAsDataURL(file);
+        }
         let zoomState = {
             mode: null,
             sheetIdx: 1,
             row: 0,
             col: 0,
             mainItems: [],
-            mainIndex: 0
+            mainIndex: 0,
+            compareActive: false,
+            pinnedSrc: '',
+            pinnedLabel: '',
+            pinnedRow: -1
         };
 
         let zoomScale = 1;
@@ -748,7 +2018,6 @@
         let startPanX = 0;
         let startPanY = 0;
 
-        // --- PERSISTÊNCIA COM INDEXEDDB ---
         const DB_NAME = "GogmaArtianComparatorDB";
         const STORE_NAME = "appState";
         let saveTimeout = null;
@@ -767,12 +2036,71 @@
             });
         }
 
+        function updateStorageStats() {
+            const pill = document.getElementById('storageSizePill');
+            if (!pill) return;
+
+            let totalImages = 0;
+            let totalBytes = 0;
+
+            for (let s = 1; s < sheets.length; s++) {
+                const data = sheets[s].data || {};
+                Object.values(data).forEach(cell => {
+                    if (cell && cell.img) {
+                        totalImages++;
+                        totalBytes += Math.round((cell.img.length * 3) / 4);
+                    }
+                });
+            }
+
+            const mb = (totalBytes / (1024 * 1024)).toFixed(2);
+            pill.textContent = `📦 ${mb} MB • ${totalImages} prints`;
+        }
+
+        async function optimizeAllStorage() {
+            const pill = document.getElementById('storageSizePill');
+            const beforeText = pill ? pill.textContent : '';
+            if (pill) pill.textContent = "⏳ Otimizando...";
+
+            let cleanedCount = 0;
+            let recompressedCount = 0;
+
+            for (let s = 1; s < sheets.length; s++) {
+                const sheet = sheets[s];
+                if (!sheet.data) continue;
+
+                for (const key of Object.keys(sheet.data)) {
+                    const cell = sheet.data[key];
+                    const [rStr, cStr] = key.split('_');
+                    const r = parseInt(rStr);
+                    const c = parseInt(cStr);
+
+                    if (!cell || (!cell.img && !cell.note && !cell.skills) || r >= sheet.rows || c >= sheet.cols) {
+                        delete sheet.data[key];
+                        cleanedCount++;
+                        continue;
+                    }
+
+                    if (cell.img && !cell.img.startsWith('data:image/webp')) {
+                        cell.img = await compressImageDataUrl(cell.img, 1600, 0.85);
+                        recompressedCount++;
+                    }
+                }
+            }
+
+            updateStorageStats();
+            await saveStateToDB();
+            loadCurrentSheet();
+            alert(`Otimização concluída!\n• Imagens convertidas para WebP: ${recompressedCount}\n• Registros vazios/órfãos limpos: ${cleanedCount}\n• Antes: ${beforeText}\n• Agora: ${pill ? pill.textContent : ''}`);
+        }
+
         async function saveStateToDB() {
             const statusEl = document.getElementById('saveStatus');
             if (statusEl) {
                 statusEl.textContent = "⏳ Salvando...";
                 statusEl.classList.add('saving');
             }
+            updateStorageStats();
             try {
                 const db = await openDatabase();
                 const tx = db.transaction(STORE_NAME, "readwrite");
@@ -793,6 +2121,7 @@
         }
 
         function triggerAutoSave() {
+            updateStorageStats();
             clearTimeout(saveTimeout);
             saveTimeout = setTimeout(saveStateToDB, 350);
         }
@@ -815,14 +2144,52 @@
             } catch (err) {
                 console.warn("Usando estado inicial:", err);
             }
+            updateStorageStats();
+        }
+        function clearCurrentSheetData() {
+            const sheet = sheets[currentSheetIndex];
+            if (!sheet || sheet.isMain) return;
+
+            const hasData = sheet.data && Object.keys(sheet.data).length > 0;
+            if (!hasData) {
+                alert(`A planilha "${sheet.name}" já está vazia.`);
+                return;
+            }
+
+            if (confirm(`Tem certeza que deseja apagar TODAS as imagens, skills, anotações e favoritos da planilha "${sheet.name}"?`)) {
+                pushUndoState();
+                sheet.data = {};
+                renderSheetsBar();
+                loadCurrentSheet();
+                triggerAutoSave();
+            }
         }
 
-        // --- EXPORTAR / IMPORTAR BACKUP ---
+        function clearAllSheetsData() {
+            if (confirm("ATENÇÃO: Isso vai apagar TODAS as imagens, skills, anotações e favoritos de TODAS as planilhas (incluindo a aba Principal). Deseja continuar?")) {
+                pushUndoState();
+                sheets.forEach(s => {
+                    if (s.isMain) {
+                        s.doneRows = {};
+                    } else {
+                        s.data = {};
+                    }
+                });
+                renderSheetsBar();
+                if (sheets[currentSheetIndex].isMain) {
+                    populateMainFilters();
+                }
+                loadCurrentSheet();
+                triggerAutoSave();
+            }
+        }
+
         function exportBackup() {
             const payload = {
-                version: 4,
+                version: 10,
                 exportedAt: new Date().toISOString(),
-                sheets
+                sheets,
+                wishlistConfig
             };
             const blob = new Blob([JSON.stringify(payload)], { type: "application/json" });
             const url = URL.createObjectURL(blob);
@@ -841,7 +2208,12 @@
                 try {
                     const parsed = JSON.parse(e.target.result);
                     if (parsed && Array.isArray(parsed.sheets) && parsed.sheets.length > 0) {
+                        pushUndoState();
                         sheets = parsed.sheets;
+                        if (parsed.wishlistConfig) {
+                            wishlistConfig = parsed.wishlistConfig;
+                            saveWishlistSettings();
+                        }
                         currentSheetIndex = 1;
                         renderSheetsBar();
                         switchSheet(currentSheetIndex);
@@ -857,14 +2229,19 @@
             };
             reader.readAsText(file);
         }
-
-        // --- CONTROLE DE ZOOM COM SCROLL E ARRASTAR ---
         function applyZoomTransform() {
             const img = document.getElementById('zoomedImg');
+            const pinnedImg = document.getElementById('comparePinnedImg');
             const pill = document.getElementById('zoomLevelPill');
+            const transformStr = `translate(${zoomPosX}px, ${zoomPosY}px) scale(${zoomScale})`;
+
             if (img) {
-                img.style.transform = `translate(${zoomPosX}px, ${zoomPosY}px) scale(${zoomScale})`;
+                img.style.transform = transformStr;
                 img.classList.toggle('zoomed', zoomScale > 1);
+            }
+            if (pinnedImg && zoomState.compareActive) {
+                pinnedImg.style.transform = transformStr;
+                pinnedImg.classList.toggle('zoomed', zoomScale > 1);
             }
             if (pill) {
                 pill.textContent = `${Math.round(zoomScale * 100)}%`;
@@ -879,8 +2256,55 @@
             applyZoomTransform();
         }
 
+        function toggleCompareMode() {
+            if (zoomState.mode !== 'main') return;
+
+            const currentItem = zoomState.mainItems[zoomState.mainIndex];
+            if (!currentItem) return;
+
+            const sameRowItems = zoomState.mainItems.filter(it => it.row === currentItem.row);
+            if (!zoomState.compareActive && sameRowItems.length <= 1) {
+                alert(`Não há outras armas favoritadas na Linha #${currentItem.row + 1} para comparar.`);
+                return;
+            }
+
+            zoomState.compareActive = !zoomState.compareActive;
+            const stage = document.getElementById('zoomStage');
+            const pinnedPane = document.getElementById('comparePinnedPane');
+            const pinnedImg = document.getElementById('comparePinnedImg');
+            const pinnedLabel = document.getElementById('comparePinnedLabel');
+            const btn = document.getElementById('zoomCompareBtn');
+
+            if (zoomState.compareActive) {
+                zoomState.pinnedSrc = currentItem.src;
+                zoomState.pinnedRow = currentItem.row;
+                zoomState.pinnedLabel = `📌 Fixada (Linha #${currentItem.row + 1}): ${currentItem.label}`;
+
+                pinnedImg.src = zoomState.pinnedSrc;
+                pinnedLabel.textContent = zoomState.pinnedLabel;
+                pinnedPane.style.display = 'flex';
+                stage.classList.add('compare-active');
+                btn.classList.add('active');
+                btn.textContent = '❌ Sair da Comparação';
+
+                const idxInRow = sameRowItems.indexOf(currentItem);
+                const nextInRow = sameRowItems[(idxInRow + 1) % sameRowItems.length];
+                zoomState.mainIndex = zoomState.mainItems.indexOf(nextInRow);
+                renderZoomView();
+            } else {
+                zoomState.pinnedRow = -1;
+                pinnedPane.style.display = 'none';
+                stage.classList.remove('compare-active');
+                btn.classList.remove('active');
+                btn.textContent = '⚖️ Comparar Linha';
+                renderZoomView();
+            }
+            resetZoomState();
+        }
+
         const zoomModalEl = document.getElementById('zoomModal');
         const zoomedImgEl = document.getElementById('zoomedImg');
+        const comparePinnedImgEl = document.getElementById('comparePinnedImg');
 
         zoomModalEl.addEventListener('wheel', (e) => {
             if (!zoomModalEl.classList.contains('open')) return;
@@ -899,13 +2323,16 @@
             applyZoomTransform();
         }, { passive: false });
 
-        zoomedImgEl.addEventListener('mousedown', (e) => {
+        function startPanHandler(e) {
             if (zoomScale <= 1) return;
             e.preventDefault();
             isPanning = true;
             startPanX = e.clientX - zoomPosX;
             startPanY = e.clientY - zoomPosY;
-        });
+        }
+
+        zoomedImgEl.addEventListener('mousedown', startPanHandler);
+        comparePinnedImgEl.addEventListener('mousedown', startPanHandler);
 
         window.addEventListener('mousemove', (e) => {
             if (!isPanning) return;
@@ -922,8 +2349,6 @@
             e.stopPropagation();
             resetZoomState();
         });
-
-        // --- NAVEGAÇÃO 2D NO ZOOM ---
         function getFilledRowsInColumn(sheet, colIdx) {
             const rows = [];
             for (let r = 0; r < sheet.rows; r++) {
@@ -942,11 +2367,103 @@
             return cols;
         }
 
+        function getActiveZoomCellRef() {
+            if (zoomState.mode === 'sheet') {
+                const sheet = sheets[zoomState.sheetIdx];
+                const cellKey = `${zoomState.row}_${zoomState.col}`;
+                if (!sheet.data[cellKey]) sheet.data[cellKey] = {};
+                return { sheet, cellKey, cell: sheet.data[cellKey] };
+            } else if (zoomState.mode === 'main') {
+                const item = zoomState.mainItems[zoomState.mainIndex];
+                if (!item) return null;
+                const sheet = sheets[item.sheetIdx];
+                const cellKey = item.cellKey;
+                if (!sheet.data[cellKey]) sheet.data[cellKey] = {};
+                return { sheet, cellKey, cell: sheet.data[cellKey], item };
+            }
+            return null;
+        }
+
+        function renderZoomQuickTags(cellObj) {
+            const row = document.getElementById('zoomQuickTagsRow');
+            if (!row) return;
+            row.innerHTML = '';
+            QUICK_TAGS.forEach(qt => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                const isActive = (cellObj?.note || '').includes(qt.id);
+                btn.className = `qtag-btn ${isActive ? 'active' : ''}`;
+                btn.textContent = qt.label;
+                btn.onclick = () => {
+                    const ref = getActiveZoomCellRef();
+                    if (!ref) return;
+                    pushUndoState();
+                    toggleQuickTagOnCell(ref.cell, qt.id);
+                    if (ref.item) ref.item.note = ref.cell.note;
+                    document.getElementById('zoomNoteInput').value = ref.cell.note || '';
+                    updateZoomFavButtonUI(!!ref.cell.favorited);
+                    renderZoomQuickTags(ref.cell);
+                    renderSheetsBar();
+                    loadCurrentSheet();
+                    triggerAutoSave();
+                };
+                row.appendChild(btn);
+            });
+        }
+
+        function updateZoomFavButtonUI(isFav) {
+            const favBtn = document.getElementById('zoomFavBtn');
+            if (!favBtn) return;
+            if (isFav) {
+                favBtn.classList.add('active');
+                favBtn.textContent = '★ Favoritado';
+            } else {
+                favBtn.classList.remove('active');
+                favBtn.textContent = '☆ Favoritar';
+            }
+        }
+
+        function updateZoomSkills(value) {
+            const ref = getActiveZoomCellRef();
+            if (!ref) return;
+            ref.cell.skills = value;
+            if (ref.item) ref.item.skills = value;
+
+            if (sheets[currentSheetIndex]?.isMain) populateMainFilters();
+            loadCurrentSheet();
+            triggerAutoSave();
+        }
+
+        function updateZoomNote(value) {
+            const ref = getActiveZoomCellRef();
+            if (!ref) return;
+            ref.cell.note = value;
+            if (ref.item) ref.item.note = value;
+            renderZoomQuickTags(ref.cell);
+
+            loadCurrentSheet();
+            triggerAutoSave();
+        }
+
+        function toggleZoomFavorite() {
+            const ref = getActiveZoomCellRef();
+            if (!ref) return;
+            pushUndoState();
+            ref.cell.favorited = !ref.cell.favorited;
+            updateZoomFavButtonUI(ref.cell.favorited);
+
+            renderSheetsBar();
+            if (sheets[currentSheetIndex]?.isMain) populateMainFilters();
+            loadCurrentSheet();
+            triggerAutoSave();
+        }
+
         function openSheetZoom(sheetIdx, rowIdx, colIdx) {
             zoomState.mode = 'sheet';
             zoomState.sheetIdx = sheetIdx;
             zoomState.row = rowIdx;
             zoomState.col = colIdx;
+            zoomState.compareActive = false;
             renderZoomView();
         }
 
@@ -954,9 +2471,9 @@
             zoomState.mode = 'main';
             zoomState.mainItems = items;
             zoomState.mainIndex = startIndex;
+            zoomState.compareActive = false;
             renderZoomView();
         }
-
         function renderZoomView() {
             const modal = document.getElementById('zoomModal');
             const img = document.getElementById('zoomedImg');
@@ -964,10 +2481,20 @@
             const prevBtn = document.getElementById('zoomPrevBtn');
             const nextBtn = document.getElementById('zoomNextBtn');
             const upBtn = document.getElementById('zoomUpBtn');
+            const compareBtn = document.getElementById('zoomCompareBtn');
+            const skillsInput = document.getElementById('zoomSkillsInput');
+            const noteInput = document.getElementById('zoomNoteInput');
+            const activeLabel = document.getElementById('compareActiveLabel');
+            const pinnedPane = document.getElementById('comparePinnedPane');
+            const stage = document.getElementById('zoomStage');
 
             resetZoomState();
 
             if (zoomState.mode === 'sheet') {
+                compareBtn.style.display = 'none';
+                pinnedPane.style.display = 'none';
+                stage.classList.remove('compare-active');
+
                 const sheet = sheets[zoomState.sheetIdx];
                 const cell = sheet.data[`${zoomState.row}_${zoomState.col}`];
                 if (!cell || !cell.img) return;
@@ -980,8 +2507,13 @@
                 const posInRow = filledCols.indexOf(zoomState.col);
 
                 img.src = cell.img;
-                const notePart = cell.note ? ` • 📝 ${cell.note}` : '';
-                caption.textContent = `${sheet.name} ➔ ${colName} (Print ${zoomState.row + 1})${notePart} — [${posInCol + 1}/${filledRows.length} neste elemento] • Scroll: Zoom`;
+                const titleText = `${sheet.name} ➔ ${colName} (Print ${zoomState.row + 1})`;
+                caption.textContent = `${titleText} — [${posInCol + 1}/${filledRows.length} neste elemento]`;
+                if (activeLabel) activeLabel.textContent = `🔍 ${titleText}`;
+                skillsInput.value = cell.skills || '';
+                noteInput.value = cell.note || '';
+                renderZoomQuickTags(cell);
+                updateZoomFavButtonUI(!!cell.favorited);
 
                 prevBtn.disabled = filledRows.length <= 1;
                 nextBtn.disabled = filledRows.length <= 1;
@@ -991,7 +2523,7 @@
                     const nextColName = getColumnName(sheet, nextColIdx);
                     upBtn.style.display = 'inline-flex';
                     upBtn.disabled = false;
-                    upBtn.innerHTML = `⬆️ Trocar Elemento (➔ ${nextColName} • Print ${zoomState.row + 1})`;
+                    upBtn.innerHTML = `⬆️ Elemento (➔ ${nextColName})`;
                 } else {
                     upBtn.style.display = 'inline-flex';
                     upBtn.disabled = true;
@@ -1000,12 +2532,39 @@
             } else if (zoomState.mode === 'main') {
                 const item = zoomState.mainItems[zoomState.mainIndex];
                 if (!item) return;
-                img.src = item.src;
-                const notePart = item.note ? ` • 📝 ${item.note}` : '';
-                caption.textContent = `${item.label} (Linha ${item.row + 1})${notePart} — [${zoomState.mainIndex + 1}/${zoomState.mainItems.length}] • Scroll: Zoom`;
+                const realCell = sheets[item.sheetIdx]?.data?.[item.cellKey] || {};
+                const sameRowItems = zoomState.mainItems.filter(it => it.row === item.row);
 
-                prevBtn.disabled = zoomState.mainItems.length <= 1;
-                nextBtn.disabled = zoomState.mainItems.length <= 1;
+                compareBtn.style.display = 'inline-flex';
+                if (zoomState.compareActive) {
+                    compareBtn.classList.add('active');
+                    compareBtn.textContent = '❌ Sair da Comparação';
+                    compareBtn.disabled = false;
+                } else {
+                    compareBtn.classList.remove('active');
+                    compareBtn.textContent = `⚖️ Comparar Linha #${item.row + 1} (${sameRowItems.length})`;
+                    compareBtn.disabled = sameRowItems.length <= 1;
+                }
+
+                img.src = item.src;
+                const titleText = `${item.label} (Linha #${item.row + 1})`;
+
+                if (zoomState.compareActive) {
+                    const posInRow = sameRowItems.indexOf(item);
+                    caption.textContent = `Comparando Linha #${item.row + 1}: ${item.label} — [${posInRow + 1}/${sameRowItems.length} nesta linha]`;
+                    prevBtn.disabled = sameRowItems.length <= 1;
+                    nextBtn.disabled = sameRowItems.length <= 1;
+                } else {
+                    caption.textContent = `${titleText} — [${zoomState.mainIndex + 1}/${zoomState.mainItems.length}]`;
+                    prevBtn.disabled = zoomState.mainItems.length <= 1;
+                    nextBtn.disabled = zoomState.mainItems.length <= 1;
+                }
+
+                if (activeLabel) activeLabel.textContent = `🔍 ${titleText}`;
+                skillsInput.value = realCell.skills || '';
+                noteInput.value = realCell.note || '';
+                renderZoomQuickTags(realCell);
+                updateZoomFavButtonUI(!!realCell.favorited);
                 upBtn.style.display = 'none';
             }
 
@@ -1023,10 +2582,20 @@
                 zoomState.row = filledRows[nextPos];
                 renderZoomView();
             } else if (zoomState.mode === 'main') {
-                const total = zoomState.mainItems.length;
-                if (total <= 1) return;
-                zoomState.mainIndex = (zoomState.mainIndex + step + total) % total;
-                renderZoomView();
+                if (zoomState.compareActive) {
+                    const sameRowItems = zoomState.mainItems.filter(it => it.row === zoomState.pinnedRow);
+                    if (sameRowItems.length <= 1) return;
+                    const currentItem = zoomState.mainItems[zoomState.mainIndex];
+                    const curPos = sameRowItems.indexOf(currentItem);
+                    const nextPos = (curPos + step + sameRowItems.length) % sameRowItems.length;
+                    zoomState.mainIndex = zoomState.mainItems.indexOf(sameRowItems[nextPos]);
+                    renderZoomView();
+                } else {
+                    const total = zoomState.mainItems.length;
+                    if (total <= 1) return;
+                    zoomState.mainIndex = (zoomState.mainIndex + step + total) % total;
+                    renderZoomView();
+                }
             }
         }
 
@@ -1044,32 +2613,14 @@
 
         function closeZoom(e) {
             if (!e || e.target.id === 'zoomModal') {
+                zoomState.compareActive = false;
+                zoomState.pinnedRow = -1;
+                document.getElementById('comparePinnedPane').style.display = 'none';
+                document.getElementById('zoomStage').classList.remove('compare-active');
                 document.getElementById('zoomModal').classList.remove('open');
                 resetZoomState();
             }
         }
-
-        window.addEventListener('keydown', (e) => {
-            const modal = document.getElementById('zoomModal');
-            if (!modal.classList.contains('open')) return;
-            if (e.key === 'Escape') {
-                closeZoom();
-            } else if (e.key === 'ArrowLeft') {
-                e.preventDefault();
-                navigateZoomWithinColumn(-1);
-            } else if (e.key === 'ArrowRight') {
-                e.preventDefault();
-                navigateZoomWithinColumn(1);
-            } else if (e.key === 'ArrowUp') {
-                e.preventDefault();
-                navigateZoomElement(1);
-            } else if (e.key === 'ArrowDown') {
-                e.preventDefault();
-                navigateZoomElement(-1);
-            }
-        });
-
-        // --- ABAS E COLUNAS ---
         function getColumnName(sheet, index) {
             if (sheet.columnNames[index] !== undefined && sheet.columnNames[index] !== '') {
                 return sheet.columnNames[index];
@@ -1085,6 +2636,30 @@
             return name;
         }
 
+        function getNextPendingRollIndex() {
+            const doneRows = sheets[0]?.doneRows || {};
+            let r = 0;
+            while (doneRows[r]) {
+                r++;
+            }
+            return r;
+        }
+
+        function getSheetItemCount(sheet) {
+            if (sheet.isMain) {
+                let totalFavs = 0;
+                for (let s = 1; s < sheets.length; s++) {
+                    const data = sheets[s].data || {};
+                    Object.values(data).forEach(c => {
+                        if (c && c.favorited && c.img) totalFavs++;
+                    });
+                }
+                return totalFavs;
+            }
+            const data = sheet.data || {};
+            return Object.values(data).filter(c => c && c.img).length;
+        }
+
         function renderSheetsBar() {
             const bar = document.getElementById('sheetsBar');
             bar.innerHTML = '';
@@ -1092,7 +2667,10 @@
             sheets.forEach((sheet, idx) => {
                 const btn = document.createElement('button');
                 btn.className = `sheet-tab ${idx === currentSheetIndex ? 'active' : ''} ${sheet.isMain ? 'main-tab' : ''}`;
-                btn.innerHTML = sheet.name;
+                
+                const count = getSheetItemCount(sheet);
+                const badgeHtml = count > 0 ? `<span class="tab-count">${count}</span>` : '';
+                btn.innerHTML = `<span>${sheet.name}</span>${badgeHtml}`;
                 btn.draggable = true;
                 
                 btn.ondragstart = (e) => {
@@ -1112,6 +2690,7 @@
                     e.preventDefault();
                     if (draggedSheetIndex === null || draggedSheetIndex === idx) return;
 
+                    pushUndoState();
                     const targetIdx = idx;
                     const draggedItem = sheets.splice(draggedSheetIndex, 1)[0];
                     sheets.splice(targetIdx, 0, draggedItem);
@@ -1145,7 +2724,10 @@
                         
                         input.onblur = () => {
                             const trimmed = input.value.trim();
-                            sheet.name = trimmed !== '' ? trimmed : `Arma ${idx}`;
+                            if (trimmed && trimmed !== sheet.name) {
+                                pushUndoState();
+                                sheet.name = trimmed;
+                            }
                             renderSheetsBar();
                             triggerAutoSave();
                         };
@@ -1180,19 +2762,24 @@
 
         function switchSheet(index) {
             currentSheetIndex = index;
-            selectedCell = null;
+            selectedCoord = { row: 0, col: 0 };
+            activeSkillHighlight = null;
             renderSheetsBar();
             
             const isMain = sheets[index].isMain;
             document.getElementById('controlsBar').style.display = isMain ? 'none' : 'flex';
             document.getElementById('mainFilterBar').style.display = isMain ? 'flex' : 'none';
 
-            if (isMain) populateMainFilters();
+            if (isMain) {
+                document.getElementById('sheetSkillsSummary').classList.remove('visible');
+                populateMainFilters();
+            }
             loadCurrentSheet();
             triggerAutoSave();
         }
 
         function addSheet() {
+            pushUndoState();
             sheets.push({
                 name: `Nova Planilha ${sheets.length}`,
                 isMain: false,
@@ -1207,21 +2794,161 @@
         function deleteCurrentSheet() {
             if (currentSheetIndex === 0) return;
             if (sheets.length > 2) {
+                pushUndoState();
                 sheets.splice(currentSheetIndex, 1);
                 switchSheet(Math.max(1, currentSheetIndex - 1));
             }
         }
+        function insertRowAt(targetRow) {
+            const sheet = sheets[currentSheetIndex];
+            if (!sheet || sheet.isMain) return;
+            pushUndoState();
 
+            const newData = {};
+            Object.keys(sheet.data).forEach(key => {
+                const [rStr, cStr] = key.split('_');
+                const r = parseInt(rStr);
+                const c = parseInt(cStr);
+                if (r >= targetRow) {
+                    newData[`${r + 1}_${c}`] = sheet.data[key];
+                } else {
+                    newData[key] = sheet.data[key];
+                }
+            });
+
+            sheet.data = newData;
+            sheet.rows++;
+            loadCurrentSheet();
+            triggerAutoSave();
+        }
+
+        function deleteRowAt(targetRow) {
+            const sheet = sheets[currentSheetIndex];
+            if (!sheet || sheet.isMain || sheet.rows <= 1) return;
+            pushUndoState();
+
+            const newData = {};
+            Object.keys(sheet.data).forEach(key => {
+                const [rStr, cStr] = key.split('_');
+                const r = parseInt(rStr);
+                const c = parseInt(cStr);
+                if (r < targetRow) {
+                    newData[key] = sheet.data[key];
+                } else if (r > targetRow) {
+                    newData[`${r - 1}_${c}`] = sheet.data[key];
+                }
+            });
+
+            sheet.data = newData;
+            sheet.rows--;
+            if (selectedCoord.row >= sheet.rows) {
+                selectedCoord.row = sheet.rows - 1;
+            }
+            renderSheetsBar();
+            loadCurrentSheet();
+            triggerAutoSave();
+        }
+
+        function handleCellFileSelect(event) {
+            const file = event.target.files[0];
+            if (!file || !pendingUploadCoord) return;
+
+            const { row, col } = pendingUploadCoord;
+            const sheetIdx = currentSheetIndex;
+            const sheet = sheets[sheetIdx];
+            if (!sheet || sheet.isMain) return;
+
+            processImageFile(file, (compressedUrl) => {
+                pushUndoState();
+                const cellKey = `${row}_${col}`;
+                if (!sheet.data[cellKey]) sheet.data[cellKey] = {};
+                sheet.data[cellKey].img = compressedUrl;
+                advanceToNextRowIfEnabled(sheet, row, col);
+                renderSheetsBar();
+                loadCurrentSheet();
+                triggerAutoSave();
+                enqueueOcrJob(sheetIdx, cellKey);
+            });
+
+            event.target.value = "";
+            pendingUploadCoord = null;
+        }
+        function renderSheetSkillsSummary(sheet) {
+            const bar = document.getElementById('sheetSkillsSummary');
+            if (!bar || !sheet || sheet.isMain) {
+                if (bar) bar.classList.remove('visible');
+                return;
+            }
+
+            const counts = {};
+            Object.values(sheet.data || {}).forEach(cell => {
+                if (cell && cell.img && cell.skills) {
+                    cell.skills.split('+').forEach(part => {
+                        const clean = part.trim();
+                        if (clean) {
+                            counts[clean] = (counts[clean] || 0) + 1;
+                        }
+                    });
+                }
+            });
+
+            const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+            if (entries.length === 0) {
+                bar.classList.remove('visible');
+                bar.innerHTML = '';
+                return;
+            }
+
+            bar.innerHTML = '<span class="summary-prefix">⚡ Skills nesta aba:</span>';
+            entries.forEach(([skillName, qty]) => {
+                const chip = document.createElement('button');
+                chip.type = 'button';
+                const isActive = activeSkillHighlight === skillName;
+                chip.className = `summary-skill-chip ${isActive ? 'active' : ''}`;
+                chip.textContent = `${skillName} (${qty})`;
+                chip.title = 'Clique para destacar e rolar até as células com esta skill';
+                chip.onclick = () => {
+                    activeSkillHighlight = isActive ? null : skillName;
+                    loadCurrentSheet();
+                    if (activeSkillHighlight) {
+                        const firstHighlighted = document.querySelector('td.data-cell.skill-highlighted');
+                        if (firstHighlighted) {
+                            firstHighlighted.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
+                        }
+                    }
+                };
+                bar.appendChild(chip);
+            });
+
+            if (activeSkillHighlight) {
+                const clearChip = document.createElement('button');
+                clearChip.type = 'button';
+                clearChip.className = 'qtag-btn';
+                clearChip.textContent = '✕ Limpar Destaque';
+                clearChip.onclick = () => {
+                    activeSkillHighlight = null;
+                    loadCurrentSheet();
+                };
+                bar.appendChild(clearChip);
+            }
+
+            bar.classList.add('visible');
+        }
         function loadCurrentSheet() {
             const table = document.getElementById('comparisonTable');
             table.innerHTML = '';
             const sheet = sheets[currentSheetIndex];
 
             if (sheet.isMain) {
+                table.classList.remove('compact-mode');
                 renderMainBoard();
                 return;
             }
 
+            table.classList.toggle('compact-mode', isCompactMode);
+            renderSheetSkillsSummary(sheet);
+
+            const nextRollIdx = getNextPendingRollIndex();
             const headerTr = document.createElement('tr');
             const cornerTh = document.createElement('th');
             cornerTh.className = 'corner-th';
@@ -1235,10 +2962,20 @@
 
             for (let i = 0; i < sheet.rows; i++) {
                 const tr = document.createElement('tr');
+                if (i === nextRollIdx) tr.classList.add('row-next-roll');
                 
                 const rowTh = document.createElement('th');
                 rowTh.className = 'row-header';
-                rowTh.innerHTML = i + 1;
+                const nextTag = i === nextRollIdx ? `<span class="next-roll-tag">👉 PRÓXIMO</span>` : '';
+                rowTh.innerHTML = `
+                    <div>${i + 1}</div>
+                    ${nextTag}
+                    <div class="row-tools">
+                        <button type="button" class="row-tool-btn" title="Inserir linha acima" onclick="insertRowAt(${i})">+▲</button>
+                        <button type="button" class="row-tool-btn" title="Inserir linha abaixo" onclick="insertRowAt(${i + 1})">+▼</button>
+                        <button type="button" class="row-tool-btn del-row" title="Excluir esta linha" onclick="deleteRowAt(${i})">✕</button>
+                    </div>
+                `;
                 tr.appendChild(rowTh);
 
                 for (let j = 0; j < sheet.cols; j++) {
@@ -1250,14 +2987,35 @@
             }
         }
 
+        function selectCellAt(rowIdx, colIdx) {
+            selectedCoord = { row: rowIdx, col: colIdx };
+            document.querySelectorAll('td.data-cell').forEach(cell => {
+                const r = parseInt(cell.dataset.row);
+                const c = parseInt(cell.dataset.col);
+                cell.classList.toggle('active', r === rowIdx && c === colIdx);
+            });
+        }
         function createCell(sheet, rowIdx, colIdx, cellData) {
             const td = document.createElement('td');
             td.className = 'data-cell';
+            td.dataset.row = rowIdx;
+            td.dataset.col = colIdx;
             const cellKey = `${rowIdx}_${colIdx}`;
 
+            if (selectedCoord && selectedCoord.row === rowIdx && selectedCoord.col === colIdx) {
+                td.classList.add('active');
+            }
+
             if (cellData.favorited) td.classList.add('favorited');
+            if (isCellWishlistMatch(cellData)) td.classList.add('wishlist-match');
+            if (activeSkillHighlight && (cellData.skills || '').includes(activeSkillHighlight)) {
+                td.classList.add('skill-highlighted');
+            }
 
             if (cellData.img) {
+                const contentWrap = document.createElement('div');
+                contentWrap.className = 'cell-content-wrap';
+
                 const img = document.createElement('img');
                 img.src = cellData.img;
                 img.draggable = true;
@@ -1267,12 +3025,32 @@
                     e.dataTransfer.setData('text/plain', cellKey);
                 };
 
-                td.appendChild(img);
+                contentWrap.appendChild(img);
+
+                const fieldsWrap = document.createElement('div');
+                fieldsWrap.className = 'cell-fields-wrap';
+
+                const skillsInput = document.createElement('input');
+                skillsInput.type = 'text';
+                skillsInput.className = 'cell-skills-input';
+                skillsInput.placeholder = cellData.ocrLoading ? '⏳ Lendo skills...' : 'Skills (Conjunto + Grupo)...';
+                skillsInput.value = cellData.ocrLoading ? '⏳ Lendo skills...' : (cellData.skills || '');
+                skillsInput.title = skillsInput.value || 'Habilidades ativas detectadas (editável)';
+                skillsInput.onclick = (e) => e.stopPropagation();
+                skillsInput.ondblclick = (e) => e.stopPropagation();
+                skillsInput.oninput = (e) => {
+                    if (!sheet.data[cellKey]) sheet.data[cellKey] = {};
+                    sheet.data[cellKey].skills = e.target.value;
+                    td.classList.toggle('wishlist-match', isCellWishlistMatch(sheet.data[cellKey]));
+                    renderSheetSkillsSummary(sheet);
+                    triggerAutoSave();
+                };
+                fieldsWrap.appendChild(skillsInput);
 
                 const noteInput = document.createElement('input');
                 noteInput.type = 'text';
                 noteInput.className = 'cell-note-input';
-                noteInput.placeholder = 'Adicionar nota...';
+                noteInput.placeholder = 'Anotação livre...';
                 noteInput.value = cellData.note || '';
                 noteInput.onclick = (e) => e.stopPropagation();
                 noteInput.ondblclick = (e) => e.stopPropagation();
@@ -1281,15 +3059,51 @@
                     sheet.data[cellKey].note = e.target.value;
                     triggerAutoSave();
                 };
-                td.appendChild(noteInput);
+                fieldsWrap.appendChild(noteInput);
+
+                // Etiquetas Rápidas com 1 Clique (God Roll, Quase, Testar -> vai direto pra Principal)
+                const quickTagsDiv = document.createElement('div');
+                quickTagsDiv.className = 'cell-quick-tags';
+                QUICK_TAGS.forEach(qt => {
+                    const qBtn = document.createElement('button');
+                    qBtn.type = 'button';
+                    const hasTag = (cellData.note || '').includes(qt.id);
+                    qBtn.className = `qtag-btn ${hasTag ? 'active' : ''}`;
+                    qBtn.textContent = qt.label;
+                    qBtn.onclick = (e) => {
+                        e.stopPropagation();
+                        pushUndoState();
+                        if (!sheet.data[cellKey]) sheet.data[cellKey] = {};
+                        toggleQuickTagOnCell(sheet.data[cellKey], qt.id);
+                        renderSheetsBar();
+                        loadCurrentSheet();
+                        triggerAutoSave();
+                    };
+                    quickTagsDiv.appendChild(qBtn);
+                });
+                fieldsWrap.appendChild(quickTagsDiv);
+
+                contentWrap.appendChild(fieldsWrap);
+                td.appendChild(contentWrap);
             } else {
                 const hint = document.createElement('div');
                 hint.className = 'empty-hint';
-                hint.innerHTML = 'Ctrl + V<br>ou arraste';
+                hint.innerHTML = `<span>Ctrl + V ou arraste</span>`;
+
+                const uploadBtn = document.createElement('button');
+                uploadBtn.type = 'button';
+                uploadBtn.className = 'upload-cell-btn';
+                uploadBtn.textContent = '📁 Arquivo';
+                uploadBtn.onclick = (e) => {
+                    e.stopPropagation();
+                    selectCellAt(rowIdx, colIdx);
+                    pendingUploadCoord = { row: rowIdx, col: colIdx };
+                    document.getElementById('cellFileInput').click();
+                };
+                hint.appendChild(uploadBtn);
                 td.appendChild(hint);
             }
 
-            // Arrastar e Soltar
             td.ondragover = (e) => {
                 e.preventDefault();
                 td.classList.add('drag-over');
@@ -1305,16 +3119,17 @@
 
                 if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
                     const file = e.dataTransfer.files[0];
-                    if (file.type.startsWith('image/')) {
-                        const reader = new FileReader();
-                        reader.onload = (ev) => {
-                            if (!sheet.data[cellKey]) sheet.data[cellKey] = {};
-                            sheet.data[cellKey].img = ev.target.result;
-                            loadCurrentSheet();
-                            triggerAutoSave();
-                        };
-                        reader.readAsDataURL(file);
-                    }
+                    const targetSheetIdx = currentSheetIndex;
+                    processImageFile(file, (compressedUrl) => {
+                        pushUndoState();
+                        if (!sheet.data[cellKey]) sheet.data[cellKey] = {};
+                        sheet.data[cellKey].img = compressedUrl;
+                        advanceToNextRowIfEnabled(sheet, rowIdx, colIdx);
+                        renderSheetsBar();
+                        loadCurrentSheet();
+                        triggerAutoSave();
+                        enqueueOcrJob(targetSheetIdx, cellKey);
+                    });
                     draggedCellInfo = null;
                     return;
                 }
@@ -1322,6 +3137,7 @@
                 if (draggedCellInfo) {
                     const srcKey = `${draggedCellInfo.row}_${draggedCellInfo.col}`;
                     if (srcKey !== cellKey) {
+                        pushUndoState();
                         const temp = sheet.data[srcKey] ? { ...sheet.data[srcKey] } : null;
                         const dest = sheet.data[cellKey] ? { ...sheet.data[cellKey] } : null;
 
@@ -1331,6 +3147,7 @@
                         if (dest) sheet.data[srcKey] = dest;
                         else delete sheet.data[srcKey];
 
+                        selectCellAt(rowIdx, colIdx);
                         loadCurrentSheet();
                         triggerAutoSave();
                     }
@@ -1344,11 +3161,23 @@
             deleteBtn.title = 'Remover imagem';
             deleteBtn.onclick = (e) => {
                 e.stopPropagation();
+                pushUndoState();
                 delete sheet.data[cellKey];
+                renderSheetsBar();
                 loadCurrentSheet();
                 triggerAutoSave();
             };
             td.appendChild(deleteBtn);
+
+            const ocrBtn = document.createElement('button');
+            ocrBtn.className = 'cell-btn ocr-btn';
+            ocrBtn.innerHTML = '🔄';
+            ocrBtn.title = 'Reler skills desta imagem (OCR)';
+            ocrBtn.onclick = (e) => {
+                e.stopPropagation();
+                enqueueOcrJob(currentSheetIndex, cellKey);
+            };
+            td.appendChild(ocrBtn);
 
             const favBtn = document.createElement('button');
             favBtn.className = 'cell-btn favorite-btn';
@@ -1357,11 +3186,13 @@
             favBtn.onclick = (e) => {
                 e.stopPropagation();
                 if (!cellData.img) return;
+                pushUndoState();
                 td.classList.toggle('favorited');
                 const isFav = td.classList.contains('favorited');
 
                 if (!sheet.data[cellKey]) sheet.data[cellKey] = {};
                 sheet.data[cellKey].favorited = isFav;
+                renderSheetsBar();
                 triggerAutoSave();
             };
             td.appendChild(favBtn);
@@ -1378,13 +3209,7 @@
             };
             td.appendChild(zoomBtn);
 
-            td.onclick = () => {
-                document.querySelectorAll('td.data-cell').forEach(cell => cell.classList.remove('active'));
-                td.classList.add('active');
-                selectedCell = td;
-                selectedCell.dataset.row = rowIdx;
-                selectedCell.dataset.col = colIdx;
-            };
+            td.onclick = () => selectCellAt(rowIdx, colIdx);
 
             td.ondblclick = () => {
                 if (cellData.img) {
@@ -1394,7 +3219,6 @@
 
             return td;
         }
-
         function createHeaderCell(sheet, colIndex) {
             const th = document.createElement('th');
             const colName = getColumnName(sheet, colIndex);
@@ -1414,7 +3238,10 @@
                 input.onblur = () => {
                     const trimmed = input.value.trim();
                     const finalName = trimmed !== '' ? trimmed : getColumnName(sheet, colIndex);
-                    sheet.columnNames[colIndex] = finalName;
+                    if (finalName !== currentName) {
+                        pushUndoState();
+                        sheet.columnNames[colIndex] = finalName;
+                    }
                     th.innerHTML = finalName;
                     th.setAttribute('data-element', finalName.toLowerCase());
                     triggerAutoSave();
@@ -1431,21 +3258,37 @@
             return th;
         }
 
-        // --- ABA PRINCIPAL E FILTROS ---
         function populateMainFilters() {
             const weaponSel = document.getElementById('filterWeapon');
             const elemSel = document.getElementById('filterElement');
+            const setSel = document.getElementById('filterSetSkill');
+            const groupSel = document.getElementById('filterGroupSkill');
+
             const currentW = weaponSel.value;
             const currentE = elemSel.value;
+            const currentSet = setSel.value;
+            const currentGroup = groupSel.value;
 
             const weaponsSet = new Set();
             const elementsSet = new Set();
+            const foundSetSkills = new Set();
+            const foundGroupSkills = new Set();
 
             for (let s = 1; s < sheets.length; s++) {
                 const sObj = sheets[s];
                 weaponsSet.add(sObj.name);
                 for (let c = 0; c < sObj.cols; c++) {
                     elementsSet.add(getColumnName(sObj, c));
+                }
+                if (sObj.data) {
+                    Object.values(sObj.data).forEach(cell => {
+                        if (cell && cell.favorited && cell.skills) {
+                            const matchedSet = matchCatalogInText(cell.skills, SET_BONUS_SKILLS);
+                            const matchedGroup = matchCatalogInText(cell.skills, GROUP_SKILLS);
+                            if (matchedSet) foundSetSkills.add(matchedSet);
+                            if (matchedGroup) foundGroupSkills.add(matchedGroup);
+                        }
+                    });
                 }
             }
 
@@ -1466,23 +3309,43 @@
                 elemSel.appendChild(opt);
             });
             elemSel.value = currentE;
+
+            setSel.innerHTML = '<option value="">Todas Habilidades de Conjunto</option>';
+            SET_BONUS_SKILLS.filter(item => foundSetSkills.has(item.en)).forEach(item => {
+                const opt = document.createElement('option');
+                opt.value = item.en;
+                opt.textContent = `${item.pt} (${item.en})`;
+                setSel.appendChild(opt);
+            });
+            setSel.value = currentSet;
+
+            groupSel.innerHTML = '<option value="">Todas Habilidades de Grupo</option>';
+            GROUP_SKILLS.filter(item => foundGroupSkills.has(item.en)).forEach(item => {
+                const opt = document.createElement('option');
+                opt.value = item.en;
+                opt.textContent = `${item.pt} (${item.en})`;
+                groupSel.appendChild(opt);
+            });
+            groupSel.value = currentGroup;
         }
 
         function clearMainFilters() {
             document.getElementById('filterWeapon').value = '';
             document.getElementById('filterElement').value = '';
+            document.getElementById('filterSetSkill').value = '';
+            document.getElementById('filterGroupSkill').value = '';
             document.getElementById('filterNote').value = '';
             renderMainBoard();
         }
 
-        function renderMainBoard() {
-            const mainSheet = sheets[0];
+        function getFilteredMainFavoritesMap() {
             const weaponFilter = document.getElementById('filterWeapon')?.value || '';
             const elementFilter = document.getElementById('filterElement')?.value || '';
-            const noteFilter = (document.getElementById('filterNote')?.value || '').toLowerCase().trim();
+            const setFilter = document.getElementById('filterSetSkill')?.value || '';
+            const groupFilter = document.getElementById('filterGroupSkill')?.value || '';
+            const textFilter = (document.getElementById('filterNote')?.value || '').toLowerCase().trim();
 
-            let favoritesMap = {}; 
-            let allVisibleFavs = [];
+            const favoritesMap = {};
 
             for (let s = 1; s < sheets.length; s++) {
                 const sObj = sheets[s];
@@ -1496,21 +3359,296 @@
                         const r = parseInt(rStr);
                         const c = parseInt(cStr);
                         const colName = getColumnName(sObj, c);
+                        const skillsStr = cellInfo.skills || '';
+                        const noteStr = cellInfo.note || '';
 
                         if (elementFilter && colName !== elementFilter) return;
-                        if (noteFilter && !(cellInfo.note || '').toLowerCase().includes(noteFilter)) return;
+
+                        if (setFilter) {
+                            const cellSetEn = matchCatalogInText(skillsStr, SET_BONUS_SKILLS);
+                            if (cellSetEn !== setFilter) return;
+                        }
+
+                        if (groupFilter) {
+                            const cellGroupEn = matchCatalogInText(skillsStr, GROUP_SKILLS);
+                            if (cellGroupEn !== groupFilter) return;
+                        }
+
+                        if (textFilter) {
+                            const combined = `${skillsStr} ${noteStr}`.toLowerCase();
+                            if (!combined.includes(textFilter)) return;
+                        }
 
                         if (!favoritesMap[r]) favoritesMap[r] = [];
-                        const itemObj = {
+                        favoritesMap[r].push({
                             src: cellInfo.img,
                             label: `${sObj.name} ➔ ${colName}`,
-                            note: cellInfo.note || '',
-                            row: r
-                        };
-                        favoritesMap[r].push(itemObj);
+                            skills: skillsStr,
+                            note: noteStr,
+                            isWishlist: isCellWishlistMatch(cellInfo),
+                            row: r,
+                            sheetIdx: s,
+                            cellKey: key
+                        });
                     }
                 });
             }
+            return favoritesMap;
+        }
+
+        async function copyFavoritesSummary() {
+            const favoritesMap = getFilteredMainFavoritesMap();
+            const rows = Object.keys(favoritesMap).map(Number).sort((a, b) => a - b);
+
+            if (rows.length === 0) {
+                alert("Nenhum favorito encontrado com os filtros atuais para copiar.");
+                return;
+            }
+
+            const lines = ["🗡️ **Resumo de Armas Gogma-Artianas (Favoritos)**", ""];
+            rows.forEach(r => {
+                const isDone = sheets[0]?.doneRows?.[r];
+                const statusTag = isDone ? " ✅ [FEITO]" : "";
+                lines.push(`**Linha #${r + 1}${statusTag}:**`);
+                favoritesMap[r].forEach(it => {
+                    const sk = it.skills ? ` | ⚡ ${it.skills}` : "";
+                    const nt = it.note ? ` | 📝 ${it.note}` : "";
+                    lines.push(`  • ${it.label}${sk}${nt}`);
+                });
+            });
+
+            const summaryText = lines.join("\n");
+            try {
+                await navigator.clipboard.writeText(summaryText);
+                alert("Resumo copiado para a área de transferência! Cole no Discord ou WhatsApp.");
+            } catch {
+                prompt("Copie o resumo abaixo:", summaryText);
+            }
+        }
+        let lastGeneratedRouteText = "";
+        let craftRouteSessionStartRow = 0;
+
+        function openCraftRouteModal() {
+            craftRouteSessionStartRow = getNextPendingRollIndex();
+            renderCraftRouteModal();
+            document.getElementById('craftRouteModal').classList.add('open');
+        }
+
+        function closeCraftRouteModal() {
+            document.getElementById('craftRouteModal').classList.remove('open');
+        }
+
+        function toggleRouteRowsDoneState(rowIndices, markDone) {
+            const mainSheet = sheets[0];
+            if (!mainSheet.doneRows) mainSheet.doneRows = {};
+            pushUndoState();
+            rowIndices.forEach(r => {
+                if (markDone) {
+                    mainSheet.doneRows[r] = true;
+                } else {
+                    delete mainSheet.doneRows[r];
+                }
+            });
+            renderMainBoard();
+            renderCraftRouteModal();
+            triggerAutoSave();
+        }
+
+        function renderCraftRouteModal() {
+            const titleEl = document.getElementById('craftRouteTitle');
+            const bodyEl = document.getElementById('craftRouteBody');
+            const favoritesMap = getFilteredMainFavoritesMap();
+            const doneRows = sheets[0]?.doneRows || {};
+            const startRow = craftRouteSessionStartRow;
+
+            titleEl.textContent = `🗺️ Rota de Craft Otimizada (A partir da Linha #${startRow + 1})`;
+
+            const allTargetRowsFromStart = Object.keys(favoritesMap)
+                .map(Number)
+                .filter(r => r >= startRow)
+                .sort((a, b) => a - b);
+
+            if (allTargetRowsFromStart.length === 0) {
+                lastGeneratedRouteText = "Nenhuma arma favoritada encontrada a partir desta linha.";
+                bodyEl.innerHTML = `
+                    <div style="text-align:center; padding:24px; color:var(--instructions-color);">
+                        <div style="font-size:2rem; margin-bottom:8px;">🗺️</div>
+                        <strong>Nenhum alvo favoritado encontrado!</strong><br>
+                        Favorite suas melhores opções nas planilhas ou marque como 🏆 God Roll / 🔥 Quase / 🧪 Testar.
+                    </div>
+                `;
+                return;
+            }
+
+            const lastTargetRow = allTargetRowsFromStart[allTargetRowsFromStart.length - 1];
+            let remainingTargetCount = 0;
+            let remainingBurnCount = 0;
+            const steps = [];
+            let burnBuffer = [];
+
+            const flushBurnBuffer = () => {
+                if (burnBuffer.length === 0) return;
+                const first = burnBuffer[0];
+                const last = burnBuffer[burnBuffer.length - 1];
+                const allBurnDone = burnBuffer.every(r => !!doneRows[r]);
+                const pendingInBurn = burnBuffer.filter(r => !doneRows[r]).length;
+                steps.push({
+                    type: 'burn',
+                    rows: [...burnBuffer],
+                    firstRow: first,
+                    lastRow: last,
+                    count: burnBuffer.length,
+                    isDone: allBurnDone
+                });
+                remainingBurnCount += pendingInBurn;
+                burnBuffer = [];
+            };
+
+            for (let r = startRow; r <= lastTargetRow; r++) {
+                const items = favoritesMap[r] || [];
+                const isRowDone = !!doneRows[r];
+                if (items.length > 0) {
+                    flushBurnBuffer();
+                    if (!isRowDone) remainingTargetCount++;
+                    steps.push({
+                        type: items.length > 1 ? 'choice' : 'target',
+                        rows: [r],
+                        row: r,
+                        items,
+                        isDone: isRowDone
+                    });
+                } else {
+                    burnBuffer.push(r);
+                }
+            }
+            flushBurnBuffer();
+            const firstPendingStepIdx = steps.findIndex(s => !s.isDone);
+            const totalRemainingCrafts = remainingTargetCount + remainingBurnCount;
+
+            const textLines = [
+                `🗺️ **Rota de Craft Gogma-Artiana (Linha #${startRow + 1} até #${lastTargetRow + 1})**`,
+                `Faltam: ${remainingTargetCount} Armas Alvo + ${remainingBurnCount} Queimas = ${totalRemainingCrafts} Crafts restantes`,
+                ""
+            ];
+
+            let html = `
+                <div class="route-summary-grid">
+                    <div class="stat-box target">
+                        <div class="stat-value">${remainingTargetCount}</div>
+                        <div class="stat-label">Armas Alvo Restantes</div>
+                    </div>
+                    <div class="stat-box burn">
+                        <div class="stat-value">${remainingBurnCount}</div>
+                        <div class="stat-label">Queimas Restantes</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value">${totalRemainingCrafts}</div>
+                        <div class="stat-label">Total de Crafts Faltando</div>
+                    </div>
+                </div>
+            `;
+
+            steps.forEach((st, idx) => {
+                const isNow = idx === firstPendingStepIdx;
+                const isLast = idx === steps.length - 1;
+                const doneClass = st.isDone ? 'step-done' : '';
+
+                if (st.type === 'target') {
+                    const it = st.items[0];
+                    const tag = st.isDone ? '✅ FEITO' : (isNow ? '👉 AGORA' : (isLast ? '🏁 FINAL' : 'ALVO'));
+                    const notePart = it.note ? ` • Nota: <em>${it.note}</em>` : '';
+                    const skillPart = it.skills ? `<br><span class="skill-pill">⚡ ${it.skills}</span>` : '';
+
+                    textLines.push(`• Linha #${st.row + 1}${st.isDone ? ' [FEITO]' : ''}: Criar ${it.label}${it.skills ? ` (${it.skills})` : ''}`);
+
+                    const btnHtml = st.isDone
+                        ? `<button type="button" class="action-btn secondary-btn" onclick="toggleRouteRowsDoneState([${st.row}], false)">↩️ Desmarcar</button>`
+                        : `<button type="button" class="action-btn route-btn" onclick="toggleRouteRowsDoneState([${st.row}], true)">✅ Marcar Feita</button>`;
+
+                    html += `
+                        <div class="step-card craft-target ${doneClass}">
+                            <div class="step-left">
+                                <div class="step-badge">Linha #${st.row + 1}<br>${tag}</div>
+                                <div>
+                                    <div class="step-title">⚒️ Criar: ${it.label}</div>
+                                    <div class="step-detail">Roll garantido nesta linha${notePart}${skillPart}</div>
+                                </div>
+                            </div>
+                            ${btnHtml}
+                        </div>
+                    `;
+                } else if (st.type === 'choice') {
+                    const tag = st.isDone ? '✅ FEITO' : (isNow ? '👉 AGORA' : '⚖️ ESCOLHA');
+                    const optsHtml = st.items.map((it, oIdx) => {
+                        const letter = String.fromCharCode(65 + oIdx);
+                        const sk = it.skills ? ` — <span class="skill-pill">⚡ ${it.skills}</span>` : '';
+                        return `• <strong>Opção ${letter}:</strong> ${it.label}${sk}`;
+                    }).join('<br>');
+
+                    textLines.push(`• Linha #${st.row + 1}${st.isDone ? ' [FEITO]' : ' [ESCOLHA]'}: ${st.items.map(i => i.label).join(' OU ')}`);
+
+                    const btnHtml = st.isDone
+                        ? `<button type="button" class="action-btn secondary-btn" onclick="toggleRouteRowsDoneState([${st.row}], false)">↩️ Desmarcar</button>`
+                        : `<button type="button" class="action-btn route-btn" onclick="toggleRouteRowsDoneState([${st.row}], true)">✅ Marcar Feita</button>`;
+
+                    html += `
+                        <div class="step-card craft-choice ${doneClass}">
+                            <div class="step-left">
+                                <div class="step-badge">Linha #${st.row + 1}<br>${tag}</div>
+                                <div>
+                                    <div class="step-title">Você tem ${st.items.length} opções favoritadas (escolha 1):</div>
+                                    <div class="step-detail">${optsHtml}</div>
+                                </div>
+                            </div>
+                            ${btnHtml}
+                        </div>
+                    `;
+                } else if (st.type === 'burn') {
+                    const rangeLabel = st.count === 1 
+                        ? `Linha #${st.firstRow + 1}` 
+                        : `Linhas #${st.firstRow + 1}–#${st.lastRow + 1}`;
+                    const subBadge = st.isDone ? '✅ FEITO' : `(${st.count} ${st.count === 1 ? 'roll' : 'rolls'})`;
+                    const rowsArg = JSON.stringify(st.rows);
+
+                    textLines.push(`• ${rangeLabel}${st.isDone ? ' [FEITO]' : ''}: Queimar ${st.count} roll(s) com arma barata`);
+
+                    const btnHtml = st.isDone
+                        ? `<button type="button" class="action-btn secondary-btn" onclick='toggleRouteRowsDoneState(${rowsArg}, false)'>↩️ Desmarcar</button>`
+                        : `<button type="button" class="action-btn secondary-btn" onclick='toggleRouteRowsDoneState(${rowsArg}, true)'>✅ Concluir Queima</button>`;
+
+                    html += `
+                        <div class="step-card craft-burn ${doneClass}">
+                            <div class="step-left">
+                                <div class="step-badge">${rangeLabel}<br>${subBadge}</div>
+                                <div>
+                                    <div class="step-title">🔥 Queimar ${st.count} ${st.count === 1 ? 'roll' : 'rolls'} com arma barata</div>
+                                    <div class="step-detail">Use peças sobrando apenas para avançar a fila até o próximo alvo.</div>
+                                </div>
+                            </div>
+                            ${btnHtml}
+                        </div>
+                    `;
+                }
+            });
+
+            lastGeneratedRouteText = textLines.join("\n");
+            bodyEl.innerHTML = html;
+        }
+
+        async function copyCraftRouteText() {
+            if (!lastGeneratedRouteText) return;
+            try {
+                await navigator.clipboard.writeText(lastGeneratedRouteText);
+                alert("Rota de Craft copiada! Cole no Discord ou WhatsApp.");
+            } catch {
+                prompt("Copie a rota abaixo:", lastGeneratedRouteText);
+            }
+        }
+        function renderMainBoard() {
+            const mainSheet = sheets[0];
+            const favoritesMap = getFilteredMainFavoritesMap();
+            const nextRollIdx = getNextPendingRollIndex();
+            let allVisibleFavs = [];
 
             let maxRowIndex = 9;
             let maxColCount = 1;
@@ -1529,6 +3667,7 @@
                 }
             }
 
+            const hasAnyFavorites = allVisibleFavs.length > 0;
             mainSheet.rows = maxRowIndex + 1;
             mainSheet.cols = maxColCount;
 
@@ -1539,18 +3678,20 @@
                 const tr = document.createElement('tr');
                 const isDone = mainSheet.doneRows && mainSheet.doneRows[i];
                 if (isDone) tr.classList.add('row-done');
-                
+                else if (hasAnyFavorites && i === nextRollIdx) tr.classList.add('row-next-roll');
+
                 const rowTh = document.createElement('th');
-                rowTh.className = 'row-header';
-                rowTh.innerHTML = `${i + 1}<span class="row-done-label">${isDone ? 'FEITO' : 'MARCAR'}</span>`;
-                
+                rowTh.className = 'row-header main-row-header';
+                const nextTag = (hasAnyFavorites && !isDone && i === nextRollIdx) ? `<span class="next-roll-tag">👉 PRÓXIMO</span>` : '';
+                rowTh.innerHTML = `${i + 1}${nextTag}<span class="row-done-label">${isDone ? 'FEITO' : 'MARCAR'}</span>`;
+
                 rowTh.onclick = () => {
                     if (!mainSheet.doneRows) mainSheet.doneRows = {};
                     mainSheet.doneRows[i] = !mainSheet.doneRows[i];
                     renderMainBoard();
                     triggerAutoSave();
                 };
-                
+
                 tr.appendChild(rowTh);
 
                 const favsInRow = favoritesMap[i] || [];
@@ -1571,6 +3712,14 @@
                         info.innerHTML = favItem.label;
                         td.appendChild(info);
 
+                        if (favItem.skills) {
+                            const skillsBadge = document.createElement('div');
+                            skillsBadge.className = 'cell-skills-badge';
+                            skillsBadge.textContent = `⚡ ${favItem.skills}`;
+                            skillsBadge.title = favItem.skills;
+                            td.appendChild(skillsBadge);
+                        }
+
                         if (favItem.note) {
                             const noteBadge = document.createElement('div');
                             noteBadge.className = 'cell-note-badge';
@@ -1581,6 +3730,7 @@
 
                         const zoomBtn = document.createElement('button');
                         zoomBtn.className = 'cell-btn zoom-btn';
+                        zoomBtn.style.top = '6px';
                         zoomBtn.innerHTML = '🔍';
                         zoomBtn.title = 'Ampliar imagem';
                         zoomBtn.onclick = (e) => {
@@ -1591,16 +3741,17 @@
 
                         td.ondblclick = () => openMainZoom(allVisibleFavs, flatIdx);
                         td.classList.add('favorited');
+                        if (favItem.isWishlist) td.classList.add('wishlist-match');
                     }
                     tr.appendChild(td);
                 }
                 table.appendChild(tr);
             }
         }
-
         function addLine() {
             const sheet = sheets[currentSheetIndex];
             if (sheet.isMain) return;
+            pushUndoState();
             sheet.rows++;
             loadCurrentSheet();
             triggerAutoSave();
@@ -1610,10 +3761,13 @@
             const sheet = sheets[currentSheetIndex];
             if (sheet.isMain) return;
             if (sheet.rows > 1) {
+                pushUndoState();
                 for (let j = 0; j < sheet.cols; j++) {
                     delete sheet.data[`${sheet.rows - 1}_${j}`];
                 }
                 sheet.rows--;
+                if (selectedCoord.row >= sheet.rows) selectedCoord.row = sheet.rows - 1;
+                renderSheetsBar();
                 loadCurrentSheet();
                 triggerAutoSave();
             }
@@ -1622,6 +3776,7 @@
         function addColumn() {
             const sheet = sheets[currentSheetIndex];
             if (sheet.isMain) return;
+            pushUndoState();
             sheet.cols++;
             loadCurrentSheet();
             triggerAutoSave();
@@ -1631,12 +3786,15 @@
             const sheet = sheets[currentSheetIndex];
             if (sheet.isMain) return;
             if (sheet.cols > 1) {
+                pushUndoState();
                 const removedCol = sheet.cols - 1;
                 for (let i = 0; i < sheet.rows; i++) {
                     delete sheet.data[`${i}_${removedCol}`];
                 }
                 sheet.cols--;
                 sheet.columnNames.splice(removedCol, 1);
+                if (selectedCoord.col >= sheet.cols) selectedCoord.col = sheet.cols - 1;
+                renderSheetsBar();
                 loadCurrentSheet();
                 triggerAutoSave();
             }
@@ -1659,39 +3817,123 @@
         document.documentElement.setAttribute('data-theme', savedTheme);
         updateThemeButton(savedTheme);
 
-        window.addEventListener('paste', (e) => {
-            const sheet = sheets[currentSheetIndex];
-            if (sheet.isMain || !selectedCell) return;
+        window.addEventListener('keydown', (e) => {
+            const isTyping = document.activeElement && 
+                (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'SELECT');
 
-            const r = selectedCell.dataset.row;
-            const c = selectedCell.dataset.col;
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !isTyping) {
+                e.preventDefault();
+                undoLastAction();
+                return;
+            }
+
+            if (e.key === 'Escape') {
+                const wishlistModal = document.getElementById('wishlistModal');
+                const routeModal = document.getElementById('craftRouteModal');
+                if (wishlistModal.classList.contains('open')) {
+                    closeWishlistModal();
+                    return;
+                }
+                if (routeModal.classList.contains('open')) {
+                    closeCraftRouteModal();
+                    return;
+                }
+            }
+
+            const modal = document.getElementById('zoomModal');
+            if (modal.classList.contains('open')) {
+                if (e.key === 'Escape') {
+                    closeZoom();
+                    return;
+                }
+                if (document.activeElement && 
+                    (document.activeElement.id === 'zoomNoteInput' || document.activeElement.id === 'zoomSkillsInput')) {
+                    return;
+                }
+                if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    navigateZoomWithinColumn(-1);
+                } else if (e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    navigateZoomWithinColumn(1);
+                } else if (e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    navigateZoomElement(1);
+                } else if (e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    navigateZoomElement(-1);
+                }
+                return;
+            }
+
+            const sheet = sheets[currentSheetIndex];
+            if (!sheet || sheet.isMain || isTyping || !selectedCoord) return;
+
+            if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                selectCellAt(Math.max(0, selectedCoord.row - 1), selectedCoord.col);
+            } else if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                selectCellAt(Math.min(sheet.rows - 1, selectedCoord.row + 1), selectedCoord.col);
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                selectCellAt(selectedCoord.row, Math.max(0, selectedCoord.col - 1));
+            } else if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                selectCellAt(selectedCoord.row, Math.min(sheet.cols - 1, selectedCoord.col + 1));
+            } else if (e.key === 'Enter' || e.key === ' ') {
+                const cell = sheet.data[`${selectedCoord.row}_${selectedCoord.col}`];
+                if (cell && cell.img) {
+                    e.preventDefault();
+                    openSheetZoom(currentSheetIndex, selectedCoord.row, selectedCoord.col);
+                }
+            } else if (e.key === 'Delete' || e.key === 'Backspace') {
+                const cellKey = `${selectedCoord.row}_${selectedCoord.col}`;
+                if (sheet.data[cellKey]) {
+                    e.preventDefault();
+                    pushUndoState();
+                    delete sheet.data[cellKey];
+                    renderSheetsBar();
+                    loadCurrentSheet();
+                    triggerAutoSave();
+                }
+            }
+        });
+        window.addEventListener('paste', (e) => {
+            const sheetIdx = currentSheetIndex;
+            const sheet = sheets[sheetIdx];
+            if (sheet.isMain || !selectedCoord) return;
+
+            const r = selectedCoord.row;
+            const c = selectedCoord.col;
             if (r === undefined || c === undefined) return;
 
             const items = (e.clipboardData || e.originalEvent.clipboardData).items;
             for (let item of items) {
                 if (item.type.indexOf('image') === 0) {
                     const blob = item.getAsFile();
-                    const reader = new FileReader();
-                    
-                    reader.onload = (event) => {
+                    processImageFile(blob, (compressedUrl) => {
+                        pushUndoState();
                         const cellKey = `${r}_${c}`;
                         if (!sheet.data[cellKey]) sheet.data[cellKey] = {};
-                        sheet.data[cellKey].img = event.target.result;
+                        sheet.data[cellKey].img = compressedUrl;
+                        advanceToNextRowIfEnabled(sheet, r, c);
+                        renderSheetsBar();
                         loadCurrentSheet();
                         triggerAutoSave();
-                    };
-                    
-                    reader.readAsDataURL(blob);
+                        enqueueOcrJob(sheetIdx, cellKey);
+                    });
                     break;
                 }
             }
         });
 
-        // Inicialização
         (async function initApp() {
+            loadWishlistSettings();
             await loadStateFromDB();
             renderSheetsBar();
             switchSheet(currentSheetIndex);
+            updateUndoButton();
         })();
     </script>
 
